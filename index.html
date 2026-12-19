@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>腰果殼生質燃料燃燒問題分析報告</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f5f3; --paper:#ffffff; --ink:#1a2420; --muted:#5c6b64;
+    --line:#dde3de; --accent:#8a4b12; --accent2:#14532d;
+    --vi-bg:#f0f6f1; --vi-ink:#24382c; --vi-label:#14532d;
+    --chip:#eef2ee; --shadow:0 10px 36px rgba(20,40,30,.08);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101613; --paper:#171e1a; --ink:#e8ede9; --muted:#a7b5ab;
+      --line:#2a352e; --accent:#e0a35c; --accent2:#7fc79a;
+      --vi-bg:#1c2a21; --vi-ink:#d9e8dd; --vi-label:#8fd0a8;
+      --chip:#212b24; --shadow:0 10px 36px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans TC", system-ui, -apple-system, "PingFang TC", sans-serif;
+    line-height:1.85; -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:28px 18px 56px}
+  /* header */
+  header{padding:26px 0 0}
+  .kicker{font-size:13px;letter-spacing:.14em;color:var(--accent);font-weight:700;margin:0 0 10px}
+  h1{
+    font-family:"Noto Serif TC", serif; font-weight:900;
+    font-size:clamp(28px,5.2vw,44px); line-height:1.28; margin:0 0 10px; letter-spacing:.01em;
+  }
+  .title-vi{
+    font-family:"Be Vietnam Pro", sans-serif; font-size:clamp(16px,2.6vw,20px);
+    line-height:1.55; color:var(--accent2); font-weight:600; margin:0 0 4px;
+  }
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+  .meta span{
+    font-size:13px;color:var(--muted);background:var(--chip);
+    border:1px solid var(--line);border-radius:999px;padding:4px 12px;line-height:1.6;
+  }
+  /* controls */
+  .controls{
+    position:sticky; top:0; z-index:10;
+    display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+    padding:8px 0 12px; background:var(--bg);
+  }
+  .controls .label{font-size:13px;color:var(--muted);margin-right:2px}
+  button{
+    min-height:40px; padding:8px 16px; border-radius:999px; cursor:pointer;
+    border:1px solid var(--line); background:var(--paper); color:var(--ink);
+    font:inherit; font-size:14.5px; font-weight:500; line-height:1.4;
+  }
+  button[aria-pressed="true"]{background:var(--accent2);border-color:var(--accent2);color:#fff}
+  @media (prefers-color-scheme: dark){
+    button[aria-pressed="true"]{background:#2e6b47;border-color:#2e6b47;color:#fff}
+  }
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  /* paper */
+  .paper{
+    background:var(--paper); border:1px solid var(--line); border-radius:18px;
+    box-shadow:var(--shadow); padding:clamp(22px,4.5vw,44px);
+  }
+  section{margin:0 0 8px}
+  h2{
+    font-family:"Noto Serif TC", serif; font-size:clamp(20px,3.4vw,25px);
+    font-weight:700; line-height:1.4; margin:34px 0 4px;
+    padding-top:26px; border-top:1px solid var(--line);
+  }
+  section:first-of-type h2{margin-top:6px;padding-top:0;border-top:none}
+  .h2-vi{
+    font-family:"Be Vietnam Pro", sans-serif; font-size:15.5px; font-weight:600;
+    color:var(--accent2); margin:0 0 16px; line-height:1.55;
+  }
+  .pair{margin:0 0 20px}
+  .pair p{margin:0;font-size:16.5px}
+  .zh strong{color:inherit}
+  .vi{
+    margin-top:10px; background:var(--vi-bg); border-radius:12px;
+    padding:13px 16px 13px 16px; color:var(--vi-ink);
+  }
+  .vi .tag{
+    display:inline-block; font-family:"Be Vietnam Pro", sans-serif;
+    font-size:11.5px; font-weight:600; letter-spacing:.08em;
+    color:var(--vi-label); text-transform:uppercase; margin-bottom:4px;
+  }
+  .vi p{font-family:"Be Vietnam Pro", sans-serif;font-size:15px;line-height:1.75}
+  h3{
+    font-size:17.5px; font-weight:700; line-height:1.5; margin:24px 0 2px;
+  }
+  h3 .num{color:var(--accent);margin-right:6px}
+  .h3-vi{
+    font-family:"Be Vietnam Pro", sans-serif; font-size:14.5px; font-weight:600;
+    color:var(--accent2); margin:0 0 10px; line-height:1.55;
+  }
+  /* improvement list: each item is its own pair */
+  .item{margin:0 0 20px;padding-left:18px;position:relative}
+  .item::before{
+    content:""; position:absolute; left:0; top:13px;
+    width:7px;height:7px;border-radius:50%;background:var(--accent);
+  }
+  .item .zh p{font-size:16.5px}
+  /* conclusion callout */
+  .conclusion .pair{
+    border:1px solid var(--line); border-radius:14px; padding:18px 18px 6px;
+  }
+  footer{margin-top:26px;color:var(--muted);font-size:13.5px;line-height:1.8;text-align:center}
+  footer .vi-line{font-family:"Be Vietnam Pro",sans-serif;font-size:13px}
+  /* view modes */
+  body[data-view="zh"] .vi, body[data-view="zh"] .h2-vi,
+  body[data-view="zh"] .h3-vi, body[data-view="zh"] .title-vi{display:none}
+  body[data-view="vi"] .zh, body[data-view="vi"] h2,
+  body[data-view="vi"] h3, body[data-view="vi"] h1{display:none}
+  body[data-view="vi"] .h2-vi{font-size:19px;margin-top:26px}
+  body[data-view="vi"] .h3-vi{font-size:16px;margin-top:20px}
+  @media (max-width:560px){
+    .wrap{padding:18px 12px 44px}
+    .paper{border-radius:14px}
+    .pair p{font-size:16px}
+    .controls{gap:6px}
+    button{padding:8px 13px;font-size:14px}
+  }
+  @media print{
+    body{background:#fff}
+    .controls{display:none}
+    .paper{box-shadow:none;border:none;padding:0}
+    .wrap{max-width:none}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body data-view="both">
+<div class="wrap">
+
+  <header>
+    <p class="kicker">分析報告 · BÁO CÁO PHÂN TÍCH</p>
+    <h1>使用腰果殼生質燃料燃燒的問題</h1>
+    <p class="title-vi">Vấn đề khi đốt vỏ hạt điều làm nhiên liệu sinh học</p>
+  </header>
+
+  <nav class="controls" aria-label="顯示方式 / Chế độ hiển thị">
+    <span class="label">顯示 / Hiển thị：</span>
+    <button type="button" data-set="both" aria-pressed="true">中越對照</button>
+    <button type="button" data-set="zh" aria-pressed="false">只看中文</button>
+    <button type="button" data-set="vi" aria-pressed="false">Chỉ tiếng Việt</button>
+  </nav>
+
+  <main class="paper">
+
+    <!-- 一、背景 -->
+    <section>
+      <h2>一、背景</h2>
+      <p class="h2-vi">I. Bối cảnh</p>
+      <div class="pair">
+        <div class="zh">
+          <p>腰果殼是腰果加工的副產物，產量大、價格低，看似理想的生質燃料。但它和一般木質生質燃料最大的不同在於：殼的蜂窩夾層裡灌滿了<strong>腰果殼油（CNSL）</strong>，占殼重約 15%–30%。CNSL 不是普通油脂，而是以<strong>腰果酸（anacardic acid，占天然 CNSL 約 60%–70%）</strong>為主的長鏈酚類混合物，化學性質接近毒藤的漆酚，具有刺激性與腐蝕性。腰果殼燃燒的幾乎所有問題，都源自這層油。</p>
+        </div>
+        <div class="vi" lang="vi">
+          <span class="tag">Tiếng Việt</span>
+          <p>Vỏ hạt điều là phụ phẩm của quá trình chế biến hạt điều, sản lượng lớn, giá rẻ, tưởng như là nhiên liệu sinh học lý tưởng. Tuy nhiên, điểm khác biệt lớn nhất của nó so với nhiên liệu sinh học từ gỗ thông thường là: lớp tổ ong ở giữa vỏ chứa đầy <strong>dầu vỏ hạt điều (CNSL)</strong>, chiếm khoảng 15%–30% trọng lượng vỏ. CNSL không phải là dầu mỡ thông thường, mà là hỗn hợp phenol chuỗi dài với thành phần chính là <strong>axit anacardic (chiếm khoảng 60%–70% CNSL tự nhiên)</strong>, có tính chất hóa học gần giống urushiol trong cây thường xuân độc, gây kích ứng và ăn mòn. Hầu như mọi vấn đề khi đốt vỏ hạt điều đều bắt nguồn từ lớp dầu này.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 二、主要問題 -->
+    <section>
+      <h2>二、主要問題</h2>
+      <p class="h2-vi">II. Các vấn đề chính</p>
+
+      <h3><span class="num">1.</span>腐蝕設備</h3>
+      <p class="h3-vi">1. Ăn mòn thiết bị</p>
+      <div class="pair">
+        <div class="zh">
+          <p>CNSL 酸值高（&gt;3 mgKOH/g），具明顯腐蝕性。實務案例中，含 CNSL 的燃料造成噴油嘴失效、引擎零件腐蝕、渦輪增壓器噴嘴環腐蝕、燃油泵柱塞與套筒磨損，甚至損壞選擇性觸媒還原（SCR）裝置。鍋爐直接燒整殼時，油受熱滲出，同樣會腐蝕爐膛與下游設備。</p>
+        </div>
+        <div class="vi" lang="vi">
+          <span class="tag">Tiếng Việt</span>
+          <p>CNSL có chỉ số axit cao (&gt;3 mgKOH/g), tính ăn mòn rõ rệt. Trong các trường hợp thực tế, nhiên liệu chứa CNSL đã gây hỏng vòi phun, ăn mòn linh kiện động cơ, ăn mòn vòng vòi phun của bộ tăng áp turbo, mài mòn pít-tông và ống lót của bơm nhiên liệu, thậm chí làm hỏng thiết bị khử xúc tác chọn lọc (SCR). Khi đốt trực tiếp vỏ nguyên hạt trong nồi hơi, dầu bị nhiệt làm rỉ ra, cũng sẽ ăn mòn buồng đốt và các thiết bị phía sau.</p>
+        </div>
+      </div>
+
+      <h3><span class="num">2.</span>燃燒品質差、黑煙與積碳</h3>
+      <p class="h3-vi">2. Chất lượng cháy kém, khói đen và đóng muội than</p>
+      <div class="pair">
+        <div class="zh">
+          <p>CNSL 十六烷值極低，約只有 10（船用柴油通常 &gt;40），造成點火延遲長、火焰傳播差、煙霧與碳煙生成高。混摻測試也顯示，各種比例的 CNSL 混摻油燃燒表現都不如純化石燃料與 100% FAME 生質柴油。</p>
+        </div>
+        <div class="vi" lang="vi">
+          <span class="tag">Tiếng Việt</span>
+          <p>Chỉ số cetane của CNSL cực thấp, chỉ khoảng 10 (dầu diesel tàu biển thường &gt;40), khiến thời gian trễ đánh lửa dài, ngọn lửa lan truyền kém, sinh nhiều khói và muội than. Các thử nghiệm pha trộn cũng cho thấy, dầu pha CNSL ở mọi tỷ lệ đều cháy kém hơn nhiên liệu hóa thạch nguyên chất và dầu diesel sinh học FAME 100%.</p>
+        </div>
+      </div>
+
+      <h3><span class="num">3.</span>結膠、沉積與堵塞</h3>
+      <p class="h3-vi">3. Tạo keo, cặn lắng và tắc nghẽn</p>
+      <div class="pair">
+        <div class="zh">
+          <p>CNSL 的酚類成分容易聚合，形成膠質與沉積物。與殘渣油混用時油泥問題尤其嚴重，會造成淨油機過載、濾網堵塞、噴油嘴積垢。氣化應用中，未脫油的腰果殼受熱滲油，會堵塞氣化爐喉部與下游設備，這正是它過去被認為不適合氣化的原因。</p>
+        </div>
+        <div class="vi" lang="vi">
+          <span class="tag">Tiếng Việt</span>
+          <p>Thành phần phenol trong CNSL dễ bị trùng hợp, tạo thành chất keo và cặn lắng. Khi dùng chung với dầu cặn, vấn đề bùn dầu đặc biệt nghiêm trọng, gây quá tải máy lọc dầu, tắc lưới lọc và đóng cặn vòi phun. Trong ứng dụng khí hóa, vỏ hạt điều chưa tách dầu khi gặp nhiệt sẽ rỉ dầu, làm tắc cổ họng lò khí hóa và các thiết bị phía sau — đây chính là lý do trước đây nó bị coi là không phù hợp để khí hóa.</p>
+        </div>
+      </div>
+
+      <h3><span class="num">4.</span>排放與健康風險</h3>
+      <p class="h3-vi">4. Khí thải và rủi ro sức khỏe</p>
+      <div class="pair">
+        <div class="zh">
+          <p>燃燒不完全加上酚類成分，排氣中容易有未燃酚類、黑煙與刺激性氣味；操作端若接觸生殼或 CNSL，腰果酸會穿透皮膚造成接觸性皮炎、水疱，處理時需丁腈手套等防護，分子甚至能穿透一般乳膠手套。</p>
+        </div>
+        <div class="vi" lang="vi">
+          <span class="tag">Tiếng Việt</span>
+          <p>Cháy không hoàn toàn cộng với thành phần phenol khiến khí thải dễ chứa phenol chưa cháy hết, khói đen và mùi gây kích ứng; nếu người vận hành tiếp xúc với vỏ tươi hoặc CNSL, axit anacardic sẽ xuyên qua da gây viêm da tiếp xúc và phồng rộp, khi xử lý cần dùng găng tay nitrile và các biện pháp bảo hộ khác, vì phân tử của nó thậm chí có thể xuyên qua găng tay latex thông thường.</p>
+        </div>
+      </div>
+
+      <h3><span class="num">5.</span>品質不穩定、無標準</h3>
+      <p class="h3-vi">5. Chất lượng không ổn định, không có tiêu chuẩn</p>
+      <div class="pair">
+        <div class="zh">
+          <p>CNSL 不在 ISO 8217 燃料標準的認可成分內，混入會使燃料變成「規格外」；業界指引建議使用前須諮詢引擎原廠與船級社，因為其化學行為與對機械的影響難以預測。殼的含油率也因產地而異（非洲約 15–20%、印度 25–30%），燃燒特性難以一致控制。</p>
+        </div>
+        <div class="vi" lang="vi">
+          <span class="tag">Tiếng Việt</span>
+          <p>CNSL không nằm trong các thành phần được công nhận của tiêu chuẩn nhiên liệu ISO 8217, pha trộn vào sẽ khiến nhiên liệu trở thành “ngoài quy cách”; hướng dẫn của ngành khuyến nghị trước khi sử dụng phải tham khảo nhà sản xuất động cơ và tổ chức đăng kiểm tàu, vì hành vi hóa học và ảnh hưởng của nó đối với máy móc khó dự đoán. Hàm lượng dầu trong vỏ cũng khác nhau theo nơi sản xuất (châu Phi khoảng 15–20%, Ấn Độ 25–30%), khiến đặc tính cháy khó kiểm soát đồng nhất.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三、改善方向 -->
+    <section>
+      <h2>三、改善方向</h2>
+      <p class="h2-vi">III. Hướng cải thiện</p>
+
+      <div class="item">
+        <div class="zh">
+          <p><strong>先脫油再燒</strong>：把殼先炭化或萃取 CNSL 後再燃燒／氣化。研究顯示脫油炭化後的殼可順利氣化；萃取出的 CNSL 加熱脫羧成腰果酚後毒性大減，還是煞車片、樹脂、塗料的工業原料，價值遠高於直接燒掉。</p>
+        </div>
+        <div class="vi" lang="vi">
+          <span class="tag">Tiếng Việt</span>
+          <p><strong>Tách dầu trước rồi mới đốt</strong>: than hóa vỏ hoặc chiết xuất CNSL trước, sau đó mới đốt/khí hóa. Nghiên cứu cho thấy vỏ đã tách dầu và than hóa có thể khí hóa thuận lợi; CNSL chiết xuất ra sau khi gia nhiệt khử carboxyl thành cardanol thì độc tính giảm nhiều, lại là nguyên liệu công nghiệp cho má phanh, nhựa và sơn phủ, giá trị cao hơn nhiều so với đốt trực tiếp.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="zh">
+          <p><strong>配方改質</strong>：CNSL 混摻乙醇、甲醇等添加劑可降低閃點、黏度與灰分，並把 pH 調至中性、降低腐蝕性。</p>
+        </div>
+        <div class="vi" lang="vi">
+          <span class="tag">Tiếng Việt</span>
+          <p><strong>Cải biến công thức</strong>: pha CNSL với các chất phụ gia như ethanol, methanol có thể làm giảm điểm chớp cháy, độ nhớt và hàm lượng tro, đồng thời điều chỉnh pH về trung tính, giảm tính ăn mòn.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="zh">
+          <p><strong>低比例混摻＋專用設備</strong>：只在耐受度高的工業鍋爐或經原廠同意的引擎中使用，並加強濾網、淨油與排氣監測。</p>
+        </div>
+        <div class="vi" lang="vi">
+          <span class="tag">Tiếng Việt</span>
+          <p><strong>Pha trộn tỷ lệ thấp + thiết bị chuyên dụng</strong>: chỉ sử dụng trong nồi hơi công nghiệp có khả năng chịu đựng cao hoặc động cơ được nhà sản xuất đồng ý, đồng thời tăng cường lưới lọc, lọc dầu và giám sát khí thải.</p>
+        </div>
+      </div>
+
+      <div class="item">
+        <div class="zh">
+          <p><strong>操作防護</strong>：生殼與 CNSL 接觸需防護手套、通風與回收設備，不可露天隨意焚燒。</p>
+        </div>
+        <div class="vi" lang="vi">
+          <span class="tag">Tiếng Việt</span>
+          <p><strong>Bảo hộ khi vận hành</strong>: khi tiếp xúc với vỏ tươi và CNSL cần găng tay bảo hộ, thông gió và thiết bị thu hồi, không được đốt lộ thiên tùy tiện.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 四、結論 -->
+    <section class="conclusion">
+      <h2>四、結論</h2>
+      <p class="h2-vi">IV. Kết luận</p>
+      <div class="pair">
+        <div class="zh">
+          <p>腰果殼熱值高、來源可再生，潛力真實存在；但未經處理直接燃燒，會同時面臨腐蝕、燃燒不良、黑煙積碳、結膠堵塞與健康風險，實務上已多次造成設備損壞。合理路線是<strong>先回收 CNSL 作工業原料，剩餘殼炭再作燃料</strong>，或經改質、低比例混摻並在專用設備中使用——把「毒殼」拆成兩種產品，而不是整顆丟進爐裡燒。</p>
+        </div>
+        <div class="vi" lang="vi">
+          <span class="tag">Tiếng Việt</span>
+          <p>Vỏ hạt điều có nhiệt trị cao, nguồn tái tạo được, tiềm năng là có thật; nhưng đốt trực tiếp khi chưa xử lý sẽ đồng thời gặp phải ăn mòn, cháy kém, khói đen đóng muội, tạo keo tắc nghẽn và rủi ro sức khỏe, trong thực tế đã nhiều lần gây hư hỏng thiết bị. Lộ trình hợp lý là <strong>thu hồi CNSL trước để làm nguyên liệu công nghiệp, phần than vỏ còn lại mới làm nhiên liệu</strong>, hoặc sau khi cải biến, pha trộn tỷ lệ thấp và sử dụng trong thiết bị chuyên dụng — tách “vỏ độc” thành hai sản phẩm, thay vì ném cả hạt vào lò đốt.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>每段中文下方附越南文翻譯 · 可用上方按鈕切換顯示方式</p>
+    <p class="vi-line" lang="vi">Mỗi đoạn tiếng Trung đều có bản dịch tiếng Việt ở phía dưới · Dùng nút phía trên để chuyển chế độ hiển thị</p>
+  </footer>
+
+</div>
+<script>
+  (function(){
+    var buttons = document.querySelectorAll('[data-set]');
+    buttons.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.body.setAttribute('data-view', btn.getAttribute('data-set'));
+        buttons.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
