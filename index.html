@@ -15,6 +15,7 @@
     --line:#dde3de; --accent:#8a4b12; --accent2:#14532d;
     --vi-bg:#f0f6f1; --vi-ink:#24382c; --vi-label:#14532d;
     --chip:#eef2ee; --shadow:0 10px 36px rgba(20,40,30,.08);
+    --warn-bg:#fdf3e7; --warn-line:#e8c9a3;
   }
   @media (prefers-color-scheme: dark){
     :root{
@@ -22,6 +23,7 @@
       --line:#2a352e; --accent:#e0a35c; --accent2:#7fc79a;
       --vi-bg:#1c2a21; --vi-ink:#d9e8dd; --vi-label:#8fd0a8;
       --chip:#212b24; --shadow:0 10px 36px rgba(0,0,0,.35);
+      --warn-bg:#2a2118; --warn-line:#5a4630;
     }
   }
   *{box-sizing:border-box}
@@ -32,280 +34,397 @@
     line-height:1.85; -webkit-font-smoothing:antialiased;
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
   }
-  .wrap{max-width:860px;margin:0 auto;padding:28px 18px 56px}
-  /* header */
-  header{padding:26px 0 0}
+  .wrap{max-width:900px;margin:0 auto;padding:28px 18px 56px}
+  header{padding:22px 0 0}
   .kicker{font-size:13px;letter-spacing:.14em;color:var(--accent);font-weight:700;margin:0 0 10px}
-  h1{
-    font-family:"Noto Serif TC", serif; font-weight:900;
-    font-size:clamp(28px,5.2vw,44px); line-height:1.28; margin:0 0 10px; letter-spacing:.01em;
-  }
-  .title-vi{
-    font-family:"Be Vietnam Pro", sans-serif; font-size:clamp(16px,2.6vw,20px);
-    line-height:1.55; color:var(--accent2); font-weight:600; margin:0 0 4px;
-  }
-  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
-  .meta span{
-    font-size:13px;color:var(--muted);background:var(--chip);
-    border:1px solid var(--line);border-radius:999px;padding:4px 12px;line-height:1.6;
-  }
-  /* controls */
-  .controls{
-    position:sticky; top:0; z-index:10;
-    display:flex;flex-wrap:wrap;gap:8px;align-items:center;
-    padding:8px 0 12px; background:var(--bg);
-  }
-  .controls .label{font-size:13px;color:var(--muted);margin-right:2px}
-  button{
-    min-height:40px; padding:8px 16px; border-radius:999px; cursor:pointer;
-    border:1px solid var(--line); background:var(--paper); color:var(--ink);
-    font:inherit; font-size:14.5px; font-weight:500; line-height:1.4;
-  }
+  h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(28px,5.2vw,44px);line-height:1.28;margin:0 0 10px}
+  .title-vi{font-family:"Be Vietnam Pro",sans-serif;font-size:clamp(16px,2.6vw,20px);line-height:1.55;color:var(--accent2);font-weight:600;margin:0}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+  .toc a{color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:600;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:7px 14px;line-height:1.5}
+  .toc a:hover{border-color:var(--accent2)}
+  .controls{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0 12px;background:var(--bg)}
+  .controls .label{font-size:13px;color:var(--muted)}
+  button{min-height:40px;padding:8px 16px;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-size:14.5px;font-weight:500;line-height:1.4}
   button[aria-pressed="true"]{background:var(--accent2);border-color:var(--accent2);color:#fff}
-  @media (prefers-color-scheme: dark){
-    button[aria-pressed="true"]{background:#2e6b47;border-color:#2e6b47;color:#fff}
-  }
-  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  /* paper */
-  .paper{
-    background:var(--paper); border:1px solid var(--line); border-radius:18px;
-    box-shadow:var(--shadow); padding:clamp(22px,4.5vw,44px);
-  }
-  section{margin:0 0 8px}
-  h2{
-    font-family:"Noto Serif TC", serif; font-size:clamp(20px,3.4vw,25px);
-    font-weight:700; line-height:1.4; margin:34px 0 4px;
-    padding-top:26px; border-top:1px solid var(--line);
-  }
-  section:first-of-type h2{margin-top:6px;padding-top:0;border-top:none}
-  .h2-vi{
-    font-family:"Be Vietnam Pro", sans-serif; font-size:15.5px; font-weight:600;
-    color:var(--accent2); margin:0 0 16px; line-height:1.55;
-  }
-  .pair{margin:0 0 20px}
-  .pair p{margin:0;font-size:16.5px}
-  .zh strong{color:inherit}
-  .vi{
-    margin-top:10px; background:var(--vi-bg); border-radius:12px;
-    padding:13px 16px 13px 16px; color:var(--vi-ink);
-  }
-  .vi .tag{
-    display:inline-block; font-family:"Be Vietnam Pro", sans-serif;
-    font-size:11.5px; font-weight:600; letter-spacing:.08em;
-    color:var(--vi-label); text-transform:uppercase; margin-bottom:4px;
-  }
-  .vi p{font-family:"Be Vietnam Pro", sans-serif;font-size:15px;line-height:1.75}
-  h3{
-    font-size:17.5px; font-weight:700; line-height:1.5; margin:24px 0 2px;
-  }
+  @media (prefers-color-scheme:dark){button[aria-pressed="true"]{background:#2e6b47;border-color:#2e6b47}}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .paper{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(22px,4.5vw,44px)}
+  h2{font-family:"Noto Serif TC",serif;font-size:clamp(22px,3.8vw,28px);font-weight:900;line-height:1.4;margin:40px 0 4px;padding-top:28px;border-top:2px solid var(--line);scroll-margin-top:76px}
+  section:first-of-type h2{margin-top:4px;padding-top:0;border-top:none}
+  .h2-vi{font-family:"Be Vietnam Pro",sans-serif;font-size:16.5px;font-weight:600;color:var(--accent2);margin:0 0 18px;line-height:1.55}
+  h3{font-size:18px;font-weight:700;line-height:1.5;margin:28px 0 2px;scroll-margin-top:76px}
   h3 .num{color:var(--accent);margin-right:6px}
-  .h3-vi{
-    font-family:"Be Vietnam Pro", sans-serif; font-size:14.5px; font-weight:600;
-    color:var(--accent2); margin:0 0 10px; line-height:1.55;
-  }
-  /* improvement list: each item is its own pair */
-  .item{margin:0 0 20px;padding-left:18px;position:relative}
-  .item::before{
-    content:""; position:absolute; left:0; top:13px;
-    width:7px;height:7px;border-radius:50%;background:var(--accent);
-  }
-  .item .zh p{font-size:16.5px}
-  /* conclusion callout */
-  .conclusion .pair{
-    border:1px solid var(--line); border-radius:14px; padding:18px 18px 6px;
-  }
+  .h3-vi{font-family:"Be Vietnam Pro",sans-serif;font-size:15px;font-weight:600;color:var(--accent2);margin:0 0 10px;line-height:1.55}
+  .pair{margin:0 0 18px}
+  .pair p{margin:0;font-size:16.5px}
+  .vi{margin-top:10px;background:var(--vi-bg);border-radius:12px;padding:13px 16px;color:var(--vi-ink)}
+  .vi .tag{display:inline-block;font-family:"Be Vietnam Pro",sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--vi-label);text-transform:uppercase;margin-bottom:4px}
+  .vi p{font-family:"Be Vietnam Pro",sans-serif;font-size:15px;line-height:1.78}
+  .note{border:1px solid var(--warn-line);background:var(--warn-bg);border-radius:12px;padding:14px 16px;margin:0 0 18px}
+  .note p{margin:0;font-size:15.5px}
+  .note .vi{background:transparent;padding:0;margin-top:8px}
+  sup a{color:var(--accent);text-decoration:none;font-weight:700}
+  .table-block{margin:22px 0 26px}
+  .table-title{font-weight:700;font-size:16.5px;margin:0 0 2px}
+  .table-title-vi{font-family:"Be Vietnam Pro",sans-serif;font-weight:600;font-size:14.5px;color:var(--accent2);margin:0 0 10px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.65}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--chip);font-weight:700}
+  th .vi-inline{font-family:"Be Vietnam Pro",sans-serif;font-weight:600;color:var(--accent2);font-size:13px}
+  td .vi-inline{font-family:"Be Vietnam Pro",sans-serif;font-size:13.5px;color:var(--muted)}
+  .table-note{font-size:13.5px;color:var(--muted);margin:8px 0 0;line-height:1.7}
+  .table-note .vi-inline{font-family:"Be Vietnam Pro",sans-serif}
+  .sources{font-size:14px;line-height:1.75;padding-left:22px;margin:8px 0 0}
+  .sources li{margin:0 0 8px;overflow-wrap:anywhere}
+  .sources a{color:var(--accent2)}
   footer{margin-top:26px;color:var(--muted);font-size:13.5px;line-height:1.8;text-align:center}
   footer .vi-line{font-family:"Be Vietnam Pro",sans-serif;font-size:13px}
-  /* view modes */
-  body[data-view="zh"] .vi, body[data-view="zh"] .h2-vi,
-  body[data-view="zh"] .h3-vi, body[data-view="zh"] .title-vi{display:none}
-  body[data-view="vi"] .zh, body[data-view="vi"] h2,
-  body[data-view="vi"] h3, body[data-view="vi"] h1{display:none}
-  body[data-view="vi"] .h2-vi{font-size:19px;margin-top:26px}
-  body[data-view="vi"] .h3-vi{font-size:16px;margin-top:20px}
-  @media (max-width:560px){
+  body[data-view="zh"] .vi,body[data-view="zh"] .h2-vi,body[data-view="zh"] .h3-vi,body[data-view="zh"] .title-vi,body[data-view="zh"] .table-title-vi,body[data-view="zh"] .vi-inline{display:none}
+  body[data-view="vi"] .zh,body[data-view="vi"] h2,body[data-view="vi"] h3,body[data-view="vi"] h1,body[data-view="vi"] .table-title,body[data-view="vi"] .zh-inline{display:none}
+  body[data-view="vi"] .h2-vi{font-size:21px;font-weight:700;margin-top:34px;padding-top:24px;border-top:2px solid var(--line)}
+  body[data-view="vi"] section:first-of-type .h2-vi{margin-top:4px;padding-top:0;border-top:none}
+  body[data-view="vi"] .h3-vi{font-size:17px;margin-top:24px}
+  body[data-view="vi"] .vi{background:transparent;padding:0;margin-top:0}
+  body[data-view="vi"] .vi .tag{display:none}
+  body[data-view="vi"] .vi p{font-size:16px;color:var(--ink)}
+  @media (max-width:640px){
     .wrap{padding:18px 12px 44px}
     .paper{border-radius:14px}
     .pair p{font-size:16px}
-    .controls{gap:6px}
     button{padding:8px 13px;font-size:14px}
+    table,thead,tbody,tr,th,td{display:block;width:100%}
+    thead{position:absolute;left:-9999px;top:-9999px}
+    tr{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:6px 12px;background:var(--paper)}
+    td{border:none;border-bottom:1px dashed var(--line);padding:8px 0}
+    td:last-child{border-bottom:none}
+    td::before{content:attr(data-label);display:block;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.04em;margin-bottom:2px}
   }
-  @media print{
-    body{background:#fff}
-    .controls{display:none}
-    .paper{box-shadow:none;border:none;padding:0}
-    .wrap{max-width:none}
-  }
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  @media print{body{background:#fff}.controls,.toc{display:none}.paper{box-shadow:none;border:none;padding:0}.wrap{max-width:none}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body data-view="both">
 <div class="wrap">
-
   <header>
     <p class="kicker">分析報告 · BÁO CÁO PHÂN TÍCH</p>
     <h1>使用腰果殼生質燃料燃燒的問題</h1>
-    <p class="title-vi">Vấn đề khi đốt vỏ hạt điều làm nhiên liệu sinh học</p>
+    <p class="title-vi" lang="vi">Vấn đề khi đốt vỏ hạt điều làm nhiên liệu sinh học</p>
+    <nav class="toc" aria-label="目錄 / Mục lục">
+      <a href="#boiler"><span class="zh-inline">一、對鍋爐的損害</span><span class="vi-inline" lang="vi">I. Hư hại đối với nồi hơi</span></a>
+      <a href="#environment"><span class="zh-inline">二、對環境的污染與毒害</span><span class="vi-inline" lang="vi">II. Ô nhiễm môi trường và độc hại</span></a>
+      <a href="#sources"><span class="zh-inline">資料來源</span><span class="vi-inline" lang="vi">Nguồn tài liệu</span></a>
+    </nav>
   </header>
-
   <nav class="controls" aria-label="顯示方式 / Chế độ hiển thị">
     <span class="label">顯示 / Hiển thị：</span>
     <button type="button" data-set="both" aria-pressed="true">中越對照</button>
     <button type="button" data-set="zh" aria-pressed="false">只看中文</button>
     <button type="button" data-set="vi" aria-pressed="false">Chỉ tiếng Việt</button>
   </nav>
-
   <main class="paper">
-
-    <!-- 一、背景 -->
     <section>
-      <h2>一、背景</h2>
-      <p class="h2-vi">I. Bối cảnh</p>
+      <h2>共同成因：殼裡的油與高揮發分</h2>
+      <p class="h2-vi" lang="vi">Nguyên nhân chung: dầu trong vỏ và hàm lượng chất bay hơi cao</p>
       <div class="pair">
-        <div class="zh">
-          <p>腰果殼是腰果加工的副產物，產量大、價格低，看似理想的生質燃料。但它和一般木質生質燃料最大的不同在於：殼的蜂窩夾層裡灌滿了<strong>腰果殼油（CNSL）</strong>，占殼重約 15%–30%。CNSL 不是普通油脂，而是以<strong>腰果酸（anacardic acid，占天然 CNSL 約 60%–70%）</strong>為主的長鏈酚類混合物，化學性質接近毒藤的漆酚，具有刺激性與腐蝕性。腰果殼燃燒的幾乎所有問題，都源自這層油。</p>
-        </div>
-        <div class="vi" lang="vi">
-          <span class="tag">Tiếng Việt</span>
-          <p>Vỏ hạt điều là phụ phẩm của quá trình chế biến hạt điều, sản lượng lớn, giá rẻ, tưởng như là nhiên liệu sinh học lý tưởng. Tuy nhiên, điểm khác biệt lớn nhất của nó so với nhiên liệu sinh học từ gỗ thông thường là: lớp tổ ong ở giữa vỏ chứa đầy <strong>dầu vỏ hạt điều (CNSL)</strong>, chiếm khoảng 15%–30% trọng lượng vỏ. CNSL không phải là dầu mỡ thông thường, mà là hỗn hợp phenol chuỗi dài với thành phần chính là <strong>axit anacardic (chiếm khoảng 60%–70% CNSL tự nhiên)</strong>, có tính chất hóa học gần giống urushiol trong cây thường xuân độc, gây kích ứng và ăn mòn. Hầu như mọi vấn đề khi đốt vỏ hạt điều đều bắt nguồn từ lớp dầu này.</p>
-        </div>
+        <div class="zh"><p>腰果殼的蜂窩夾層中含有<strong>腰果殼油（CNSL）</strong>，文獻報導約占殼重 <strong>30%–35%</strong>（此為原殼的常見報導值；烘烤、壓榨或溶劑脫油後的殘油量會大幅下降，實際值隨產地、品種、含水率與加工方式而異）<sup><a href="#sources">[1][9]</a></sup>。未加熱的天然 CNSL 以<strong>腰果酸（anacardic acid，約 46%–65%）</strong>為主，另含 cardol（約 15%–31%）與 cardanol（約 10%–22%）；加熱到約 180–200&nbsp;°C 後，腰果酸脫羧轉成 cardanol，工業熱萃取的技術級 CNSL 因此以 cardanol（約 60%–75%）為主，並含約 5%–10% 已聚合的酚類物質<sup><a href="#sources">[3][9]</a></sup>。換句話說，燒原殼等於把三成以上的長鏈酚類油連同殼一起送進爐膛；下文兩大部分——鍋爐損害與環境毒害——大多由此而來。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p>Lớp tổ ong trong vỏ hạt điều chứa <strong>dầu vỏ hạt điều (CNSL)</strong>, theo tài liệu chiếm khoảng <strong>30%–35% trọng lượng vỏ</strong> (đây là giá trị thường được báo cáo cho vỏ nguyên; sau khi rang, ép hoặc chiết bằng dung môi, lượng dầu còn lại giảm mạnh, giá trị thực tế thay đổi theo nơi sản xuất, giống, độ ẩm và cách chế biến)<sup><a href="#sources">[1][9]</a></sup>. CNSL tự nhiên chưa gia nhiệt chủ yếu là <strong>axit anacardic (khoảng 46%–65%)</strong>, kèm cardol (khoảng 15%–31%) và cardanol (khoảng 10%–22%); khi gia nhiệt tới khoảng 180–200&nbsp;°C, axit anacardic khử carboxyl thành cardanol, nên CNSL kỹ thuật chiết nóng công nghiệp chủ yếu là cardanol (khoảng 60%–75%) và chứa khoảng 5%–10% chất phenol đã trùng hợp<sup><a href="#sources">[3][9]</a></sup>. Nói cách khác, đốt vỏ nguyên là đưa hơn ba phần mười lượng dầu phenol chuỗi dài cùng với vỏ vào buồng đốt; hai phần dưới đây — hư hại nồi hơi và độc hại môi trường — phần lớn bắt nguồn từ đó.</p></div>
+      </div>
+      <div class="pair">
+        <div class="zh"><p>同時，腰果殼是<strong>高揮發分、低固定碳</strong>的燃料：一項 2024 年科特迪瓦原殼分析（乾基）測得揮發分 81.4%、灰分 2.1%、固定碳 16.5%，元素組成含氮 0.94%、硫 0.11%、氯 0.52%；該文彙整的文獻範圍為揮發分 72%–85%、灰分 1.7%–5%、固定碳 8.7%–18.2%<sup><a href="#sources">[1]</a></sup>。另一項熱解研究樣本為揮發分 82.95%、灰分 2.21%（乾基）<sup><a href="#sources">[2]</a></sup>。這些數字是單一樣本或文獻彙整，<strong>不是普遍定值</strong>；表 1 彙整關鍵參數與其條件，閱讀時須連同條件一起看。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p>Đồng thời, vỏ hạt điều là nhiên liệu <strong>nhiều chất bay hơi, ít carbon cố định</strong>: một phân tích vỏ nguyên ở Bờ Biển Ngà năm 2024 (theo chất khô) đo được chất bay hơi 81,4%, tro 2,1%, carbon cố định 16,5%, thành phần nguyên tố gồm nitơ 0,94%, lưu huỳnh 0,11%, clo 0,52%; khoảng tài liệu mà bài báo tổng hợp là chất bay hơi 72%–85%, tro 1,7%–5%, carbon cố định 8,7%–18,2%<sup><a href="#sources">[1]</a></sup>. Một mẫu trong nghiên cứu nhiệt phân khác có chất bay hơi 82,95%, tro 2,21% (theo chất khô)<sup><a href="#sources">[2]</a></sup>. Các con số này là của một mẫu đơn lẻ hoặc tổng hợp tài liệu, <strong>không phải giá trị phổ quát</strong>; Bảng 1 tổng hợp các thông số chính cùng điều kiện của chúng, khi đọc cần xem kèm điều kiện.</p></div>
+      </div>
+      <div class="table-block">
+        <p class="table-title">表 1　燃料與灰分關鍵參數（範圍＋條件＋來源）</p>
+        <p class="table-title-vi" lang="vi">Bảng 1. Thông số chính của nhiên liệu và tro (khoảng giá trị + điều kiện + nguồn)</p>
+        <table>
+          <thead><tr>
+            <th><span class="zh-inline">參數</span> <span class="vi-inline" lang="vi">Thông số</span></th>
+            <th><span class="zh-inline">數值</span> <span class="vi-inline" lang="vi">Giá trị</span></th>
+            <th><span class="zh-inline">條件</span> <span class="vi-inline" lang="vi">Điều kiện</span></th>
+            <th><span class="zh-inline">來源</span> <span class="vi-inline" lang="vi">Nguồn</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><td data-label="參數 / Thông số"><span class="zh-inline">CNSL 占殼重</span><br><span class="vi-inline" lang="vi">CNSL trong vỏ</span></td><td data-label="數值 / Giá trị">30%–35%</td><td data-label="條件 / Điều kiện"><span class="zh-inline">原殼常見報導值；脫油後大幅下降</span><br><span class="vi-inline" lang="vi">Vỏ nguyên; giảm mạnh sau tách dầu</span></td><td data-label="來源 / Nguồn">[1][9]</td></tr>
+            <tr><td data-label="參數 / Thông số"><span class="zh-inline">天然 CNSL 組成</span><br><span class="vi-inline" lang="vi">Thành phần CNSL tự nhiên</span></td><td data-label="數值 / Giá trị"><span class="zh-inline">腰果酸 46%–65%、cardol 15%–31%、cardanol 10%–22%</span><br><span class="vi-inline" lang="vi">Axit anacardic 46%–65%, cardol 15%–31%, cardanol 10%–22%</span></td><td data-label="條件 / Điều kiện"><span class="zh-inline">未加熱、溶劑／冷萃取；文獻彙整範圍</span><br><span class="vi-inline" lang="vi">Chưa gia nhiệt, chiết lạnh/dung môi; khoảng tổng hợp tài liệu</span></td><td data-label="來源 / Nguồn">[3]</td></tr>
+            <tr><td data-label="參數 / Thông số"><span class="zh-inline">技術級 CNSL 組成</span><br><span class="vi-inline" lang="vi">Thành phần CNSL kỹ thuật</span></td><td data-label="數值 / Giá trị">cardanol 60%–75%、cardol 15%–20%</td><td data-label="條件 / Điều kiện"><span class="zh-inline">180–190&nbsp;°C 烘烤後；含 5%–10% 聚合物</span><br><span class="vi-inline" lang="vi">Sau rang 180–190&nbsp;°C; chứa 5%–10% polymer</span></td><td data-label="來源 / Nguồn">[9]</td></tr>
+            <tr><td data-label="參數 / Thông số"><span class="zh-inline">揮發分／灰分／固定碳</span><br><span class="vi-inline" lang="vi">Chất bay hơi / tro / carbon cố định</span></td><td data-label="數值 / Giá trị">72%–85% / 1.7%–5% / 8.7%–18.2%</td><td data-label="條件 / Điều kiện"><span class="zh-inline">乾基；多篇文獻彙整範圍，單一樣本可超出</span><br><span class="vi-inline" lang="vi">Theo chất khô; khoảng tổng hợp nhiều tài liệu, mẫu đơn lẻ có thể nằm ngoài</span></td><td data-label="來源 / Nguồn">[1]</td></tr>
+            <tr><td data-label="參數 / Thông số"><span class="zh-inline">氮／硫／氯</span><br><span class="vi-inline" lang="vi">Nitơ / lưu huỳnh / clo</span></td><td data-label="數值 / Giá trị">N 0.94%、S 0.11%、Cl 0.52%</td><td data-label="條件 / Điều kiện"><span class="zh-inline">單一樣本（科特迪瓦原殼，2024）</span><br><span class="vi-inline" lang="vi">Một mẫu đơn lẻ (vỏ nguyên Bờ Biển Ngà, 2024)</span></td><td data-label="來源 / Nguồn">[1]</td></tr>
+            <tr><td data-label="參數 / Thông số"><span class="zh-inline">灰中 K₂O</span><br><span class="vi-inline" lang="vi">K₂O trong tro</span></td><td data-label="數值 / Giá trị">8.45%–12.97%</td><td data-label="條件 / Điều kiện"><span class="zh-inline">兩項灰分研究實例（未煅燒灰 8.45%；另一 XRF 分析 12.97%）；灰組成變異極大</span><br><span class="vi-inline" lang="vi">Hai ví dụ nghiên cứu tro (tro chưa nung 8,45%; phân tích XRF khác 12,97%); thành phần tro biến thiên rất lớn</span></td><td data-label="來源 / Nguồn">[13][14]</td></tr>
+            <tr><td data-label="參數 / Thông số"><span class="zh-inline">灰熔融特性</span><br><span class="vi-inline" lang="vi">Đặc tính nóng chảy của tro</span></td><td data-label="數值 / Giá trị"><span class="zh-inline">初始變形 840&nbsp;°C、半球 920&nbsp;°C、熔融 1010&nbsp;°C</span><br><span class="vi-inline" lang="vi">Biến dạng ban đầu 840&nbsp;°C, bán cầu 920&nbsp;°C, nóng chảy 1010&nbsp;°C</span></td><td data-label="條件 / Điều kiện"><span class="zh-inline">商業產品規格單一樣本（脫油殼餅），僅作輔助參考</span><br><span class="vi-inline" lang="vi">Thông số thương mại của một mẫu bánh vỏ tách dầu, chỉ để tham khảo phụ</span></td><td data-label="來源 / Nguồn">[15]</td></tr>
+          </tbody>
+        </table>
+        <p class="table-note"><span class="zh-inline">註：所有數值因產地、含油狀態（原殼／烘烤殼／脫油餅）、含水率與燃燒設備而異；單一樣本不得視為普遍定值。</span><br><span class="vi-inline" lang="vi">Lưu ý: Mọi giá trị thay đổi theo nơi sản xuất, trạng thái dầu (vỏ nguyên / vỏ rang / bánh tách dầu), độ ẩm và thiết bị đốt; mẫu đơn lẻ không được coi là giá trị phổ quát.</span></p>
       </div>
     </section>
 
-    <!-- 二、主要問題 -->
     <section>
-      <h2>二、主要問題</h2>
-      <p class="h2-vi">II. Các vấn đề chính</p>
-
-      <h3><span class="num">1.</span>腐蝕設備</h3>
-      <p class="h3-vi">1. Ăn mòn thiết bị</p>
+      <h2 id="boiler">一、對鍋爐的損害</h2>
+      <p class="h2-vi" lang="vi">I. Hư hại đối với nồi hơi</p>
+      <h3><span class="num">1.1</span>CNSL 滲出、酸性與聚合結膠：進料與煙道堵塞</h3>
+      <p class="h3-vi" lang="vi">1.1 CNSL rỉ ra, tính axit và trùng hợp tạo keo: tắc nghẽn cấp liệu và đường khói</p>
       <div class="pair">
-        <div class="zh">
-          <p>CNSL 酸值高（&gt;3 mgKOH/g），具明顯腐蝕性。實務案例中，含 CNSL 的燃料造成噴油嘴失效、引擎零件腐蝕、渦輪增壓器噴嘴環腐蝕、燃油泵柱塞與套筒磨損，甚至損壞選擇性觸媒還原（SCR）裝置。鍋爐直接燒整殼時，油受熱滲出，同樣會腐蝕爐膛與下游設備。</p>
-        </div>
-        <div class="vi" lang="vi">
-          <span class="tag">Tiếng Việt</span>
-          <p>CNSL có chỉ số axit cao (&gt;3 mgKOH/g), tính ăn mòn rõ rệt. Trong các trường hợp thực tế, nhiên liệu chứa CNSL đã gây hỏng vòi phun, ăn mòn linh kiện động cơ, ăn mòn vòng vòi phun của bộ tăng áp turbo, mài mòn pít-tông và ống lót của bơm nhiên liệu, thậm chí làm hỏng thiết bị khử xúc tác chọn lọc (SCR). Khi đốt trực tiếp vỏ nguyên hạt trong nồi hơi, dầu bị nhiệt làm rỉ ra, cũng sẽ ăn mòn buồng đốt và các thiết bị phía sau.</p>
-        </div>
+        <div class="zh"><p>原殼受熱或受壓時，夾層中的 CNSL 會先於殼體燃燒而滲出。天然 CNSL 的主成分腰果酸帶有羧基（–COOH），是水楊酸衍生物，具酸性與刺激性；文獻綜述指出，直接在鍋爐燒殼會產生具刺激性、可能致癌的煙與腰果酸暴露，且酚類油會腐蝕鍋爐組件<sup><a href="#sources">[4]</a></sup>。在進料端，滲出的黏稠油使殼片互相黏結，在料斗、螺旋輸送機與落料管形成搭橋（bridging）與掛壁，進料由連續變成間歇「塌料」；油膜沾附的粉塵又加速結塊。這不是抽象風險：腰果加工指南明載 CNSL 會損壞加工機械、灼傷工人雙手<sup><a href="#sources">[16]</a></sup>，同一種油進入鍋爐進料系統，作用對象只是換成輸送與爐排部件。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p>Khi vỏ nguyên gặp nhiệt hoặc áp lực, CNSL trong lớp giữa rỉ ra trước khi vỏ cháy. Thành phần chính của CNSL tự nhiên, axit anacardic, có nhóm carboxyl (–COOH), là dẫn xuất của axit salicylic, có tính axit và gây kích ứng; bài tổng quan tài liệu chỉ ra đốt vỏ trực tiếp trong nồi hơi tạo khói gây kích ứng, có thể gây ung thư và phơi nhiễm axit anacardic, đồng thời dầu phenol ăn mòn các bộ phận nồi hơi<sup><a href="#sources">[4]</a></sup>. Ở đầu cấp liệu, dầu nhớt rỉ ra làm các mảnh vỏ dính vào nhau, tạo cầu nối (bridging) và bám thành trong phễu chứa, vít tải và ống rơi liệu, khiến cấp liệu từ liên tục thành từng đợt “sập liệu”; bụi bám trên màng dầu lại tăng tốc đóng cục. Đây không phải rủi ro trừu tượng: hướng dẫn chế biến hạt điều ghi rõ CNSL làm hỏng máy móc chế biến và gây bỏng tay công nhân<sup><a href="#sources">[16]</a></sup>; cùng loại dầu đó khi vào hệ thống cấp liệu nồi hơi chỉ đổi đối tượng tác động thành bộ phận vận chuyển và ghi lò.</p></div>
       </div>
-
-      <h3><span class="num">2.</span>燃燒品質差、黑煙與積碳</h3>
-      <p class="h3-vi">2. Chất lượng cháy kém, khói đen và đóng muội than</p>
       <div class="pair">
-        <div class="zh">
-          <p>CNSL 十六烷值極低，約只有 10（船用柴油通常 &gt;40），造成點火延遲長、火焰傳播差、煙霧與碳煙生成高。混摻測試也顯示，各種比例的 CNSL 混摻油燃燒表現都不如純化石燃料與 100% FAME 生質柴油。</p>
-        </div>
-        <div class="vi" lang="vi">
-          <span class="tag">Tiếng Việt</span>
-          <p>Chỉ số cetane của CNSL cực thấp, chỉ khoảng 10 (dầu diesel tàu biển thường &gt;40), khiến thời gian trễ đánh lửa dài, ngọn lửa lan truyền kém, sinh nhiều khói và muội than. Các thử nghiệm pha trộn cũng cho thấy, dầu pha CNSL ở mọi tỷ lệ đều cháy kém hơn nhiên liệu hóa thạch nguyên chất và dầu diesel sinh học FAME 100%.</p>
-        </div>
+        <div class="zh"><p>進入高溫區後，問題由「黏」轉為「膠」。腰果酸在約 180–200&nbsp;°C 脫羧成 cardanol，而 cardanol／cardol 的 C15 不飽和側鏈在受熱與氧化下會聚合——技術級 CNSL 含 5%–10% 聚合物的事實，正是這種熱聚合的直接證據<sup><a href="#sources">[3][9]</a></sup>。在爐膛邊緣、爐排兩側、煙道轉彎與省煤器入口等溫度梯度大的位置，未完全燃燒的酚類蒸氣冷凝並聚合，形成焦油狀沉積：先是黏性膜，黏住飛灰後硬化成殼。沉積縮小煙道截面、提高引風阻力；落在爐排上則封堵一次風孔，使局部缺氧與結渣互相放大。清除這類已聚合的酚醛類沉積通常需要停爐機械清理，吹灰器對黏性焦油層效果有限。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p>Khi vào vùng nhiệt độ cao, vấn đề chuyển từ “dính” sang “keo”. Axit anacardic khử carboxyl thành cardanol ở khoảng 180–200&nbsp;°C, còn chuỗi bên C15 không bão hòa của cardanol/cardol khi gặp nhiệt và oxy hóa sẽ trùng hợp — việc CNSL kỹ thuật chứa 5%–10% polymer chính là bằng chứng trực tiếp của quá trình trùng hợp nhiệt này<sup><a href="#sources">[3][9]</a></sup>. Tại các vị trí có gradient nhiệt lớn như rìa buồng đốt, hai bên ghi lò, chỗ ngoặt đường khói và cửa vào bộ hâm nước, hơi phenol chưa cháy hết ngưng tụ và trùng hợp, tạo cặn dạng nhựa đường: ban đầu là màng dính, bám tro bay rồi cứng thành vỏ. Cặn thu hẹp tiết diện đường khói, tăng trở lực hút gió; rơi trên ghi lò thì bịt lỗ gió cấp một, khiến thiếu oxy cục bộ và đóng xỉ khuếch đại lẫn nhau. Loại bỏ cặn phenolic đã trùng hợp này thường phải dừng lò vệ sinh cơ học, máy thổi muội ít hiệu quả với lớp nhựa dính.</p></div>
       </div>
-
-      <h3><span class="num">3.</span>結膠、沉積與堵塞</h3>
-      <p class="h3-vi">3. Tạo keo, cặn lắng và tắc nghẽn</p>
+      <h3><span class="num">1.2</span>高揮發分集中釋放：局部缺氧、積碳與負荷波動</h3>
+      <p class="h3-vi" lang="vi">1.2 Chất bay hơi giải phóng tập trung: thiếu oxy cục bộ, đóng muội và dao động tải</p>
       <div class="pair">
-        <div class="zh">
-          <p>CNSL 的酚類成分容易聚合，形成膠質與沉積物。與殘渣油混用時油泥問題尤其嚴重，會造成淨油機過載、濾網堵塞、噴油嘴積垢。氣化應用中，未脫油的腰果殼受熱滲油，會堵塞氣化爐喉部與下游設備，這正是它過去被認為不適合氣化的原因。</p>
-        </div>
-        <div class="vi" lang="vi">
-          <span class="tag">Tiếng Việt</span>
-          <p>Thành phần phenol trong CNSL dễ bị trùng hợp, tạo thành chất keo và cặn lắng. Khi dùng chung với dầu cặn, vấn đề bùn dầu đặc biệt nghiêm trọng, gây quá tải máy lọc dầu, tắc lưới lọc và đóng cặn vòi phun. Trong ứng dụng khí hóa, vỏ hạt điều chưa tách dầu khi gặp nhiệt sẽ rỉ dầu, làm tắc cổ họng lò khí hóa và các thiết bị phía sau — đây chính là lý do trước đây nó bị coi là không phù hợp để khí hóa.</p>
-        </div>
+        <div class="zh"><p>揮發分 72%–85%、固定碳僅約 9%–18%（表 1）意味著燃料的大部分質量在入爐後短時間內以氣體與焦油蒸氣形式釋放，而非在爐排上緩慢燃燒。CNSL 分解溫度區間又與半纖維素、纖維素熱分解重疊，多種反應（揮發、裂解、二次重整）同時競爭，產氣組成對溫度、升溫速率與停留時間極敏感<sup><a href="#sources">[6]</a></sup>。若二次風量、混合與停留時間跟不上揮發分釋放速率，爐膛上部形成富燃料區：火焰拉長、黑煙與未燃碳增加，碳煙沉積在受熱面與煙道（積碳），同時 CO 上升（見第二部分）。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p>Chất bay hơi 72%–85%, carbon cố định chỉ khoảng 9%–18% (Bảng 1) nghĩa là phần lớn khối lượng nhiên liệu được giải phóng trong thời gian ngắn sau khi vào lò dưới dạng khí và hơi nhựa, thay vì cháy chậm trên ghi lò. Khoảng nhiệt độ phân hủy của CNSL lại trùng với nhiệt phân hemicellulose và cellulose, nhiều phản ứng (bay hơi, cracking, reforming thứ cấp) cạnh tranh đồng thời, thành phần khí sinh ra rất nhạy với nhiệt độ, tốc độ gia nhiệt và thời gian lưu<sup><a href="#sources">[6]</a></sup>. Nếu lượng gió cấp hai, sự trộn lẫn và thời gian lưu không theo kịp tốc độ giải phóng chất bay hơi, phần trên buồng đốt hình thành vùng giàu nhiên liệu: ngọn lửa kéo dài, khói đen và carbon chưa cháy tăng, muội than bám trên bề mặt truyền nhiệt và đường khói, đồng thời CO tăng (xem Phần II).</p></div>
       </div>
-
-      <h3><span class="num">4.</span>排放與健康風險</h3>
-      <p class="h3-vi">4. Khí thải và rủi ro sức khỏe</p>
       <div class="pair">
-        <div class="zh">
-          <p>燃燒不完全加上酚類成分，排氣中容易有未燃酚類、黑煙與刺激性氣味；操作端若接觸生殼或 CNSL，腰果酸會穿透皮膚造成接觸性皮炎、水疱，處理時需丁腈手套等防護，分子甚至能穿透一般乳膠手套。</p>
-        </div>
-        <div class="vi" lang="vi">
-          <span class="tag">Tiếng Việt</span>
-          <p>Cháy không hoàn toàn cộng với thành phần phenol khiến khí thải dễ chứa phenol chưa cháy hết, khói đen và mùi gây kích ứng; nếu người vận hành tiếp xúc với vỏ tươi hoặc CNSL, axit anacardic sẽ xuyên qua da gây viêm da tiếp xúc và phồng rộp, khi xử lý cần dùng găng tay nitrile và các biện pháp bảo hộ khác, vì phân tử của nó thậm chí có thể xuyên qua găng tay latex thông thường.</p>
-        </div>
+        <div class="zh"><p>手工或間歇投料時波動更劇烈：印度小型腰果廠的「baby boiler」以人工鏟投烘烤殼或脫油餅、自然通風排煙，投料後揮發分暴衝、燃盡後又迅速衰減，蒸汽壓力與爐溫隨投料節奏起伏<sup><a href="#sources">[7]</a></sup>。負荷波動本身即是損害機制：受熱面與耐火襯里反覆熱脹冷縮、爐排局部過熱與冷卻交替，加速疲勞與變形；操作者為穩壓而過量投料，又進一步惡化缺氧與黑煙，形成惡性循環。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p>Khi cấp liệu thủ công hoặc gián đoạn, dao động càng mạnh: “baby boiler” của các nhà máy hạt điều nhỏ ở Ấn Độ được xúc tay vỏ rang hoặc bánh tách dầu, thoát khói bằng thông gió tự nhiên; sau khi cấp liệu chất bay hơi bùng lên, cháy hết lại giảm nhanh, áp suất hơi và nhiệt độ lò lên xuống theo nhịp cấp liệu<sup><a href="#sources">[7]</a></sup>. Dao động tải tự nó là cơ chế hư hại: bề mặt truyền nhiệt và lớp lót chịu lửa giãn nở co ngót lặp lại, ghi lò quá nhiệt cục bộ và nguội luân phiên, tăng tốc mỏi và biến dạng; người vận hành cấp thừa nhiên liệu để ổn định áp suất lại làm thiếu oxy và khói đen trầm trọng hơn, tạo vòng luẩn quẩn.</p></div>
       </div>
-
-      <h3><span class="num">5.</span>品質不穩定、無標準</h3>
-      <p class="h3-vi">5. Chất lượng không ổn định, không có tiêu chuẩn</p>
+      <h3><span class="num">1.3</span>灰分、鹼金屬與氯：結渣（slagging）與積灰（fouling）</h3>
+      <p class="h3-vi" lang="vi">1.3 Tro, kim loại kiềm và clo: đóng xỉ (slagging) và bám tro (fouling)</p>
       <div class="pair">
-        <div class="zh">
-          <p>CNSL 不在 ISO 8217 燃料標準的認可成分內，混入會使燃料變成「規格外」；業界指引建議使用前須諮詢引擎原廠與船級社，因為其化學行為與對機械的影響難以預測。殼的含油率也因產地而異（非洲約 15–20%、印度 25–30%），燃燒特性難以一致控制。</p>
-        </div>
-        <div class="vi" lang="vi">
-          <span class="tag">Tiếng Việt</span>
-          <p>CNSL không nằm trong các thành phần được công nhận của tiêu chuẩn nhiên liệu ISO 8217, pha trộn vào sẽ khiến nhiên liệu trở thành “ngoài quy cách”; hướng dẫn của ngành khuyến nghị trước khi sử dụng phải tham khảo nhà sản xuất động cơ và tổ chức đăng kiểm tàu, vì hành vi hóa học và ảnh hưởng của nó đối với máy móc khó dự đoán. Hàm lượng dầu trong vỏ cũng khác nhau theo nơi sản xuất (châu Phi khoảng 15–20%, Ấn Độ 25–30%), khiến đặc tính cháy khó kiểm soát đồng nhất.</p>
-        </div>
+        <div class="zh"><p>腰果殼灰分總量不高（文獻彙整 1.7%–5%，表 1），但灰的化學組成決定沉積行為。灰分研究實例中 K₂O 達 8.45%–12.97%，且 CaO、SiO₂ 含量在不同來源間變異極大（文獻範圍 CaO 0.86%–35.67%、SiO₂ 8.18%–62.85%）<sup><a href="#sources">[13][14]</a></sup>；燃料端單一樣本氯含量 0.52%<sup><a href="#sources">[1]</a></sup>。鉀與氯在高溫下生成氣相 KCl（另有 KOH、K₂SO₄ 參與），隨煙氣移動到較冷的受熱面冷凝，形成黏性初始層，再黏附飛灰顆粒長大——這是生質鍋爐結渣與積灰的通用機制：鹼金屬氯化物在低溫金屬表面沉積冷凝並捕捉固體顆粒，導致嚴重結渣、積灰與腐蝕<sup><a href="#sources">[5]</a></sup>。腰果殼的 K、Cl 數據雖來自少數樣本，但足以顯示此機制不能忽略；確切沉積速率必須以實際燃料的灰分析與試燒判定，不能由單一樣本推定。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p>Tổng lượng tro vỏ hạt điều không cao (tổng hợp tài liệu 1,7%–5%, Bảng 1), nhưng thành phần hóa học của tro quyết định hành vi cặn bám. Trong các ví dụ nghiên cứu tro, K₂O đạt 8,45%–12,97%, còn hàm lượng CaO, SiO₂ biến thiên rất lớn giữa các nguồn (khoảng tài liệu CaO 0,86%–35,67%, SiO₂ 8,18%–62,85%)<sup><a href="#sources">[13][14]</a></sup>; một mẫu nhiên liệu đơn lẻ có clo 0,52%<sup><a href="#sources">[1]</a></sup>. Kali và clo ở nhiệt độ cao tạo KCl dạng khí (cùng KOH, K₂SO₄ tham gia), theo khói di chuyển tới bề mặt truyền nhiệt lạnh hơn rồi ngưng tụ, tạo lớp dính ban đầu, sau đó bám hạt tro bay lớn dần — đây là cơ chế chung của đóng xỉ và bám tro trong nồi hơi sinh khối: clorua kim loại kiềm lắng đọng ngưng tụ trên bề mặt kim loại nhiệt độ thấp và giữ hạt rắn, gây đóng xỉ, bám tro và ăn mòn nghiêm trọng<sup><a href="#sources">[5]</a></sup>. Dữ liệu K, Cl của vỏ hạt điều tuy từ ít mẫu, nhưng đủ cho thấy không thể bỏ qua cơ chế này; tốc độ cặn bám chính xác phải xác định bằng phân tích tro của nhiên liệu thực tế và đốt thử, không thể suy từ một mẫu đơn lẻ.</p></div>
+      </div>
+      <div class="pair">
+        <div class="zh"><p>爐排面上，含鉀灰分降低灰熔點：一份商業脫油殼餅規格（單一樣本，僅作輔助）給出初始變形溫度 840&nbsp;°C、半球溫度 920&nbsp;°C、熔融溫度 1010&nbsp;°C<sup><a href="#sources">[15]</a></sup>，低於一般爐排燃燒區溫度，意味灰粒在爐床上即可軟化燒結成渣塊，封堵一次風、形成局部高溫熱點，並黏附爐排片造成磨損與變形。沉積層同時是隔熱層：受熱面傳熱下降、排煙溫度上升、出力衰減；沉積不均勻時，未覆蓋區承受更高熱流，管壁局部過熱。吹灰對已燒結或含黏性氯化物／焦油的沉積清除效果差，實務上往往演變為降負荷運行與非計畫停機人工清灰。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p>Trên mặt ghi lò, tro chứa kali làm giảm điểm nóng chảy của tro: một thông số thương mại của bánh vỏ tách dầu (một mẫu đơn lẻ, chỉ tham khảo phụ) cho nhiệt độ biến dạng ban đầu 840&nbsp;°C, nhiệt độ bán cầu 920&nbsp;°C, nhiệt độ nóng chảy 1010&nbsp;°C<sup><a href="#sources">[15]</a></sup>, thấp hơn nhiệt độ vùng cháy thông thường của ghi lò, nghĩa là hạt tro ngay trên giường lò đã có thể mềm và kết khối thành xỉ, bịt gió cấp một, tạo điểm nóng cục bộ, đồng thời bám vào lá ghi gây mài mòn và biến dạng. Lớp cặn đồng thời là lớp cách nhiệt: truyền nhiệt của bề mặt giảm, nhiệt độ khói thải tăng, công suất suy giảm; khi cặn không đều, vùng không bị phủ chịu dòng nhiệt cao hơn, thành ống quá nhiệt cục bộ. Thổi muội ít hiệu quả với cặn đã kết khối hoặc chứa clorua/nhựa dính, trong thực tế thường dẫn tới vận hành giảm tải và dừng máy ngoài kế hoạch để vệ sinh tro thủ công.</p></div>
+      </div>
+      <h3><span class="num">1.4</span>氯致高溫腐蝕：過熱器與受熱面金屬損失</h3>
+      <p class="h3-vi" lang="vi">1.4 Ăn mòn nhiệt độ cao do clo: tổn hao kim loại bộ quá nhiệt và bề mặt truyền nhiệt</p>
+      <div class="pair">
+        <div class="zh"><p>氯的危害不止於沉積。燃燒中氯以 HCl、Cl₂ 釋放並與金屬受熱面反應，造成「主動氧化」腐蝕；氯也促進鹼金屬氣化生成揮發性鹼金屬氯化物，在較冷管壁冷凝後，沉積層內的氯持續破壞保護性氧化膜，生成揮發性鐵氯化物逸失、露出新鮮金屬再氧化——腐蝕因此自我加速<sup><a href="#sources">[5]</a></sup>。風險隨金屬溫度上升而急劇增加，尤以過熱器為甚：生質鍋爐蒸汽參數因此被迫受限，文獻指出丹麥生質鍋爐高溫過熱器須控制在 580&nbsp;°C 以內、中國生質鍋爐主蒸汽多控制在 450&nbsp;°C 左右以避開高溫腐蝕<sup><a href="#sources">[5]</a></sup>。這些是生質鍋爐的通用設計約束；腰果殼氯含量若如單一樣本達 0.52%<sup><a href="#sources">[1]</a></sup>，在高蒸汽溫度的過熱器上即落入必須嚴肅評估的範圍，但實際腐蝕速率取決於管材、蒸汽溫度、沉積組成與運行時數，本報告不給出無實測支持的 mm/年數字。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p>Tác hại của clo không chỉ ở cặn bám. Trong quá trình cháy, clo giải phóng dưới dạng HCl, Cl₂ và phản ứng với bề mặt kim loại truyền nhiệt, gây ăn mòn “oxy hóa chủ động”; clo cũng thúc đẩy kim loại kiềm bay hơi tạo clorua kim loại kiềm dễ bay hơi, sau khi ngưng tụ trên thành ống lạnh hơn, clo trong lớp cặn liên tục phá hủy màng oxit bảo vệ, tạo clorua sắt dễ bay hơi thoát đi, để lộ kim loại mới lại bị oxy hóa — ăn mòn vì thế tự tăng tốc<sup><a href="#sources">[5]</a></sup>. Rủi ro tăng mạnh theo nhiệt độ kim loại, đặc biệt ở bộ quá nhiệt: thông số hơi của nồi hơi sinh khối vì thế bị giới hạn, tài liệu chỉ ra bộ quá nhiệt nhiệt độ cao của nồi hơi sinh khối Đan Mạch phải kiểm soát trong 580&nbsp;°C, hơi chính của nồi hơi sinh khối Trung Quốc phần lớn kiểm soát quanh 450&nbsp;°C để tránh ăn mòn nhiệt độ cao<sup><a href="#sources">[5]</a></sup>. Đây là ràng buộc thiết kế chung của nồi hơi sinh khối; nếu hàm lượng clo của vỏ hạt điều như mẫu đơn lẻ đạt 0,52%<sup><a href="#sources">[1]</a></sup>, trên bộ quá nhiệt có nhiệt độ hơi cao sẽ rơi vào phạm vi phải đánh giá nghiêm túc, nhưng tốc độ ăn mòn thực tế phụ thuộc vật liệu ống, nhiệt độ hơi, thành phần cặn và số giờ vận hành, báo cáo này không đưa con số mm/năm không có đo đạc thực tế hỗ trợ.</p></div>
+      </div>
+      <div class="note">
+        <div class="zh"><p><strong>證據邊界：</strong>「CNSL 必然摧毀耐火磚」等說法目前缺乏腰果殼鍋爐的直接實測證據。鹼金屬滲入耐火材料、熱衝擊與焦油沉積確實是合理機制，但損壞程度取決於襯里材質、溫度與運行方式；在取得爐襯檢測或試燒數據前，應標示為「證據不足、需驗證」，而非定論。同理，低溫段（省煤器、空氣預熱器）在壁溫低於酸露點時的酸性冷凝腐蝕，取決於實際排煙溫度與燃料硫、氯含量，須以設備參數判定。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p><strong>Giới hạn bằng chứng:</strong> Các khẳng định như “CNSL chắc chắn phá hủy gạch chịu lửa” hiện thiếu bằng chứng đo đạc trực tiếp trên nồi hơi vỏ hạt điều. Kim loại kiềm thấm vào vật liệu chịu lửa, sốc nhiệt và cặn nhựa quả là cơ chế hợp lý, nhưng mức hư hại phụ thuộc vật liệu lót, nhiệt độ và cách vận hành; trước khi có dữ liệu kiểm tra lớp lót hoặc đốt thử, nên ghi là “chưa đủ bằng chứng, cần kiểm chứng” thay vì kết luận chắc chắn. Tương tự, ăn mòn ngưng tụ axit ở đoạn nhiệt độ thấp (bộ hâm nước, bộ sấy không khí) khi nhiệt độ thành dưới điểm sương axit phụ thuộc nhiệt độ khói thải thực tế và hàm lượng lưu huỳnh, clo của nhiên liệu, phải xác định theo thông số thiết bị.</p></div>
       </div>
     </section>
 
-    <!-- 三、改善方向 -->
     <section>
-      <h2>三、改善方向</h2>
-      <p class="h2-vi">III. Hướng cải thiện</p>
-
-      <div class="item">
-        <div class="zh">
-          <p><strong>先脫油再燒</strong>：把殼先炭化或萃取 CNSL 後再燃燒／氣化。研究顯示脫油炭化後的殼可順利氣化；萃取出的 CNSL 加熱脫羧成腰果酚後毒性大減，還是煞車片、樹脂、塗料的工業原料，價值遠高於直接燒掉。</p>
-        </div>
-        <div class="vi" lang="vi">
-          <span class="tag">Tiếng Việt</span>
-          <p><strong>Tách dầu trước rồi mới đốt</strong>: than hóa vỏ hoặc chiết xuất CNSL trước, sau đó mới đốt/khí hóa. Nghiên cứu cho thấy vỏ đã tách dầu và than hóa có thể khí hóa thuận lợi; CNSL chiết xuất ra sau khi gia nhiệt khử carboxyl thành cardanol thì độc tính giảm nhiều, lại là nguyên liệu công nghiệp cho má phanh, nhựa và sơn phủ, giá trị cao hơn nhiều so với đốt trực tiếp.</p>
-        </div>
-      </div>
-
-      <div class="item">
-        <div class="zh">
-          <p><strong>配方改質</strong>：CNSL 混摻乙醇、甲醇等添加劑可降低閃點、黏度與灰分，並把 pH 調至中性、降低腐蝕性。</p>
-        </div>
-        <div class="vi" lang="vi">
-          <span class="tag">Tiếng Việt</span>
-          <p><strong>Cải biến công thức</strong>: pha CNSL với các chất phụ gia như ethanol, methanol có thể làm giảm điểm chớp cháy, độ nhớt và hàm lượng tro, đồng thời điều chỉnh pH về trung tính, giảm tính ăn mòn.</p>
-        </div>
-      </div>
-
-      <div class="item">
-        <div class="zh">
-          <p><strong>低比例混摻＋專用設備</strong>：只在耐受度高的工業鍋爐或經原廠同意的引擎中使用，並加強濾網、淨油與排氣監測。</p>
-        </div>
-        <div class="vi" lang="vi">
-          <span class="tag">Tiếng Việt</span>
-          <p><strong>Pha trộn tỷ lệ thấp + thiết bị chuyên dụng</strong>: chỉ sử dụng trong nồi hơi công nghiệp có khả năng chịu đựng cao hoặc động cơ được nhà sản xuất đồng ý, đồng thời tăng cường lưới lọc, lọc dầu và giám sát khí thải.</p>
-        </div>
-      </div>
-
-      <div class="item">
-        <div class="zh">
-          <p><strong>操作防護</strong>：生殼與 CNSL 接觸需防護手套、通風與回收設備，不可露天隨意焚燒。</p>
-        </div>
-        <div class="vi" lang="vi">
-          <span class="tag">Tiếng Việt</span>
-          <p><strong>Bảo hộ khi vận hành</strong>: khi tiếp xúc với vỏ tươi và CNSL cần găng tay bảo hộ, thông gió và thiết bị thu hồi, không được đốt lộ thiên tùy tiện.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 四、結論 -->
-    <section class="conclusion">
-      <h2>四、結論</h2>
-      <p class="h2-vi">IV. Kết luận</p>
+      <h2 id="environment">二、對環境的污染與毒害</h2>
+      <p class="h2-vi" lang="vi">II. Ô nhiễm môi trường và độc hại</p>
       <div class="pair">
-        <div class="zh">
-          <p>腰果殼熱值高、來源可再生，潛力真實存在；但未經處理直接燃燒，會同時面臨腐蝕、燃燒不良、黑煙積碳、結膠堵塞與健康風險，實務上已多次造成設備損壞。合理路線是<strong>先回收 CNSL 作工業原料，剩餘殼炭再作燃料</strong>，或經改質、低比例混摻並在專用設備中使用——把「毒殼」拆成兩種產品，而不是整顆丟進爐裡燒。</p>
-        </div>
-        <div class="vi" lang="vi">
-          <span class="tag">Tiếng Việt</span>
-          <p>Vỏ hạt điều có nhiệt trị cao, nguồn tái tạo được, tiềm năng là có thật; nhưng đốt trực tiếp khi chưa xử lý sẽ đồng thời gặp phải ăn mòn, cháy kém, khói đen đóng muội, tạo keo tắc nghẽn và rủi ro sức khỏe, trong thực tế đã nhiều lần gây hư hỏng thiết bị. Lộ trình hợp lý là <strong>thu hồi CNSL trước để làm nguyên liệu công nghiệp, phần than vỏ còn lại mới làm nhiên liệu</strong>, hoặc sau khi cải biến, pha trộn tỷ lệ thấp và sử dụng trong thiết bị chuyên dụng — tách “vỏ độc” thành hai sản phẩm, thay vì ném cả hạt vào lò đốt.</p>
-        </div>
+        <div class="zh"><p>本部分區分三條不同污染路徑，避免混為一談：<strong>(a) 燃燒排放</strong>（煙囪與爐口逸散）、<strong>(b) 原料堆置滲漏</strong>（殼堆與 CNSL 滲入土壤、水體）、<strong>(c) 加工廢水</strong>（蒸煮、脫油等製程水，非鍋爐本身）。越南法規將腰果加工廠列管時，廢水監測項目含 COD、BOD₅ 與酚，廢氣含粉塵、SO₂、CO 與酚<sup><a href="#sources">[12]</a></sup>——那是加工廠整體排放的管制框架，不能直接當作單一鍋爐的排放數據。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p>Phần này phân biệt ba con đường ô nhiễm khác nhau, tránh lẫn lộn: <strong>(a) khí thải đốt</strong> (ống khói và phát tán ở miệng lò), <strong>(b) rò rỉ khi lưu trữ nguyên liệu</strong> (đống vỏ và CNSL thấm vào đất, nước), <strong>(c) nước thải chế biến</strong> (nước công đoạn hấp nấu, tách dầu, không phải bản thân nồi hơi). Khi pháp luật Việt Nam quản lý nhà máy chế biến hạt điều, hạng mục giám sát nước thải gồm COD, BOD₅ và phenol, khí thải gồm bụi, SO₂, CO và phenol<sup><a href="#sources">[12]</a></sup> — đó là khung quản lý phát thải tổng thể của nhà máy chế biến, không thể trực tiếp coi là dữ liệu phát thải của một nồi hơi đơn lẻ.</p></div>
+      </div>
+      <h3><span class="num">2.1</span>粒狀物、黑煙、未燃碳與 CO（路徑 a）</h3>
+      <p class="h3-vi" lang="vi">2.1 Bụi hạt, khói đen, carbon chưa cháy và CO (con đường a)</p>
+      <div class="pair">
+        <div class="zh"><p>印度小型腰果廠手工投料、自然通風的蒸汽鍋爐實測（彙整印度中央污染控制委員會 CPCB 2010 年資料）顯示：燒烘烤殼時煙囪粒狀物（PM）濃度 <strong>992–1270&nbsp;mg/Nm³</strong>，換算至 12% CO₂ 基準為 2088–3269&nbsp;mg/Nm³；燒脫油餅時實際濃度 382–535&nbsp;mg/Nm³（12% CO₂ 基準 355–449&nbsp;mg/Nm³）<sup><a href="#sources">[7]</a></sup>。兩者差距說明含油狀態是 PM 的關鍵變數：殘油越多，揮發分與焦油蒸氣越容易在缺氧下凝結成煙炱與有機氣膠。這些是無完善除塵的小型設備數據，不代表配備除塵與自動控制的鍋爐；但也正因如此，它們代表了腰果產區大量實際運轉設備的排放水準。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p>Đo đạc thực tế nồi hơi hơi nước cấp liệu thủ công, thông gió tự nhiên của nhà máy hạt điều nhỏ ở Ấn Độ (tổng hợp dữ liệu 2010 của Ủy ban Kiểm soát Ô nhiễm Trung ương Ấn Độ CPCB) cho thấy: khi đốt vỏ rang, nồng độ bụi hạt (PM) ở ống khói <strong>992–1270&nbsp;mg/Nm³</strong>, quy đổi về chuẩn 12% CO₂ là 2088–3269&nbsp;mg/Nm³; khi đốt bánh tách dầu, nồng độ thực tế 382–535&nbsp;mg/Nm³ (chuẩn 12% CO₂ là 355–449&nbsp;mg/Nm³)<sup><a href="#sources">[7]</a></sup>. Chênh lệch giữa hai loại cho thấy trạng thái dầu là biến số then chốt của PM: dầu còn lại càng nhiều, chất bay hơi và hơi nhựa càng dễ ngưng kết thành muội và aerosol hữu cơ khi thiếu oxy. Đây là dữ liệu của thiết bị nhỏ không có lọc bụi hoàn chỉnh, không đại diện cho nồi hơi có lọc bụi và điều khiển tự động; nhưng chính vì vậy, chúng đại diện cho mức phát thải của lượng lớn thiết bị đang vận hành thực tế ở vùng trồng hạt điều.</p></div>
+      </div>
+      <div class="pair">
+        <div class="zh"><p>細粒徑方面，巴西手工腰果烘烤作業環境測得 PM<sub>2.5</sub> 平均濃度在不同月份為 <strong>1022–2124&nbsp;µg/m³</strong>、黑碳 69–364&nbsp;µg/m³，顆粒中 K、Cl、S 為主要無機成分，並檢出 12 種具潛在致突變／致癌性的多環芳香烴（PAH）<sup><a href="#sources">[8]</a></sup>。須注意這是<strong>烘烤作業場所的環境濃度</strong>，不是鍋爐煙囪濃度；它證明的是含 CNSL 物料受熱時產生的煙霧以細粒徑與黑碳為主、可深入呼吸道。CO 則是揮發分缺氧燃燒的直接指標：研究一致顯示腰果殼燃燒排放含 CO、CO₂、NOx、SO₂、PM 與 PAH<sup><a href="#sources">[6]</a></sup>，CO 濃度隨投料與供風波動劇烈，單一數值意義有限，應以連續監測的峰值與均值並陳。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p>Về hạt mịn, môi trường làm việc rang hạt điều thủ công ở Brazil đo được nồng độ PM<sub>2.5</sub> trung bình các tháng khác nhau là <strong>1022–2124&nbsp;µg/m³</strong>, carbon đen 69–364&nbsp;µg/m³, trong hạt K, Cl, S là thành phần vô cơ chính, và phát hiện 12 loại hydrocarbon thơm đa vòng (PAH) có tiềm năng gây đột biến/gây ung thư<sup><a href="#sources">[8]</a></sup>. Cần lưu ý đây là <strong>nồng độ môi trường tại nơi rang</strong>, không phải nồng độ ống khói nồi hơi; nó chứng minh khói sinh ra khi vật liệu chứa CNSL gặp nhiệt chủ yếu là hạt mịn và carbon đen, có thể đi sâu vào đường hô hấp. CO là chỉ thị trực tiếp của đốt chất bay hơi thiếu oxy: các nghiên cứu nhất quán cho thấy khí thải đốt vỏ hạt điều chứa CO, CO₂, NOx, SO₂, PM và PAH<sup><a href="#sources">[6]</a></sup>, nồng độ CO dao động mạnh theo cấp liệu và cấp gió, một giá trị đơn lẻ ít ý nghĩa, nên trình bày cả giá trị đỉnh và trung bình của giám sát liên tục.</p></div>
+      </div>
+      <h3><span class="num">2.2</span>VOC、酚類與 PAH：致癌風險指標（路徑 a）</h3>
+      <p class="h3-vi" lang="vi">2.2 VOC, phenol và PAH: chỉ số rủi ro ung thư (con đường a)</p>
+      <div class="pair">
+        <div class="zh"><p>2025 年一項工業煙囪等速採樣＋GC-MS 研究（布吉納法索腰果加工業）直接量測腰果殼<strong>直接燃燒</strong>煙氣的揮發性有機物（VOC）：苯 <strong>246.60&nbsp;mg/Nm³</strong>、1,3-丁二烯 22.50&nbsp;mg/Nm³、甲苯 99.27&nbsp;mg/Nm³、苯乙烯 20.54&nbsp;mg/Nm³<sup><a href="#sources">[6]</a></sup>。機制上，腰果酸、cardanol、cardol 受熱脫羧、脫烷基裂解成苯、甲苯等小分子芳香物，側鏈斷裂生成 1,3-丁二烯，芳香物二次縮合則生成 PAH（如該研究檢出的芴）<sup><a href="#sources">[6]</a></sup>。酚類本身亦隨煙氣逸出：熱解實驗中 400&nbsp;°C 液體煙的酚含量達 36.6%<sup><a href="#sources">[17]</a></sup>——那是熱解液組成而非煙囪濃度，但說明酚類是腰果殼熱分解的核心產物，未燃盡即成為刺激性排放。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p>Một nghiên cứu năm 2025 lấy mẫu đẳng tốc ở ống khói công nghiệp + GC-MS (ngành chế biến hạt điều Burkina Faso) đo trực tiếp hợp chất hữu cơ bay hơi (VOC) trong khói <strong>đốt trực tiếp</strong> vỏ hạt điều: benzen <strong>246,60&nbsp;mg/Nm³</strong>, 1,3-butadien 22,50&nbsp;mg/Nm³, toluen 99,27&nbsp;mg/Nm³, styren 20,54&nbsp;mg/Nm³<sup><a href="#sources">[6]</a></sup>. Về cơ chế, axit anacardic, cardanol, cardol khi gặp nhiệt khử carboxyl, khử alkyl, phân mảnh thành benzen, toluen và các chất thơm phân tử nhỏ khác, đứt chuỗi bên tạo 1,3-butadien, chất thơm ngưng tụ thứ cấp tạo PAH (như fluoren phát hiện trong nghiên cứu đó)<sup><a href="#sources">[6]</a></sup>. Bản thân phenol cũng thoát theo khói: trong thí nghiệm nhiệt phân, hàm lượng phenol của khói lỏng ở 400&nbsp;°C đạt 36,6%<sup><a href="#sources">[17]</a></sup> — đó là thành phần dịch nhiệt phân chứ không phải nồng độ ống khói, nhưng cho thấy phenol là sản phẩm cốt lõi của nhiệt phân vỏ hạt điều, chưa cháy hết sẽ thành phát thải gây kích ứng.</p></div>
+      </div>
+      <div class="pair">
+        <div class="zh"><p>該研究以大氣擴散模式推估煙囪下風 500&nbsp;m 處居民暴露，計算健康風險：直接燃燒的總致癌風險（ERI，苯＋1,3-丁二烯）為 <strong>1.86×10⁻⁵</strong>，高於 10⁻⁵ 的可接受門檻（亦高於文中引用的 10⁻⁶ 參考值）；非致癌危害商數（HQ）甲苯 4.38×10⁻⁵、苯乙烯 5.8×10⁻⁴，均遠低於 1<sup><a href="#sources">[6]</a></sup>。解讀時須注意：ERI/HQ 是<strong>特定廠址、煙囪參數、氣象與暴露假設下的模式推估</strong>，不是普適常數；它能支持的結論是「在此情境下，苯與 1,3-丁二烯的長期致癌風險不可忽略，而甲苯、苯乙烯的非致癌風險相對低」，不能外推為所有腰果殼鍋爐的風險值。PAH 方面，烘烤煙霧的苯並[a]芘當量致癌效力顯示顯著癌症風險，生物監測的微核頻率為陰性對照的 2–7 倍<sup><a href="#sources">[8]</a></sup>。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p>Nghiên cứu đó dùng mô hình khuếch tán khí quyển ước tính phơi nhiễm của cư dân ở 500&nbsp;m dưới gió ống khói, tính rủi ro sức khỏe: tổng rủi ro ung thư (ERI, benzen + 1,3-butadien) của đốt trực tiếp là <strong>1,86×10⁻⁵</strong>, cao hơn ngưỡng chấp nhận 10⁻⁵ (cũng cao hơn giá trị tham chiếu 10⁻⁶ trích trong bài); thương số nguy hại phi ung thư (HQ) của toluen 4,38×10⁻⁵, styren 5,8×10⁻⁴, đều thấp hơn nhiều so với 1<sup><a href="#sources">[6]</a></sup>. Khi diễn giải cần lưu ý: ERI/HQ là <strong>ước tính mô hình dưới địa điểm, thông số ống khói, khí tượng và giả định phơi nhiễm cụ thể</strong>, không phải hằng số phổ quát; kết luận nó hỗ trợ được là “trong tình huống này, rủi ro ung thư dài hạn của benzen và 1,3-butadien không thể bỏ qua, còn rủi ro phi ung thư của toluen, styren tương đối thấp”, không thể ngoại suy thành giá trị rủi ro của mọi nồi hơi vỏ hạt điều. Về PAH, hiệu lực gây ung thư tương đương benzo[a]pyrene của khói rang cho thấy rủi ro ung thư đáng kể, tần suất vi nhân trong giám sát sinh học gấp 2–7 lần đối chứng âm<sup><a href="#sources">[8]</a></sup>.</p></div>
+      </div>
+      <h3><span class="num">2.3</span>燃燒毒性與致癌性：污染物、機制與證據（路徑 a）</h3>
+      <p class="h3-vi" lang="vi">2.3 Độc tính đốt và tính gây ung thư: chất ô nhiễm, cơ chế và bằng chứng (con đường a)</p>
+      <div class="pair">
+        <div class="zh"><p>腰果殼燃燒的致癌性，核心不在「殼本身有毒」一句話，而在燃燒把原料中的長鏈酚類（腰果酸、cardanol、cardol）<strong>轉化成另一組化合物</strong>：脫羧、脫烷基與側鏈斷裂生成苯、1,3-丁二烯、苯乙烯等小分子，芳香碎片二次縮合生成多環芳香烴（PAH），未燃盡的碳與焦油凝結成 PM<sub>2.5</sub> 與黑碳並吸附 PAH 和金屬<sup><a href="#sources">[6][8]</a></sup>。因此證據必須分三層讀：<strong>第一層</strong>是腰果殼燃燒／烘烤的直接實測（煙囪、作業區或實驗室反應器，採樣位置不同、不可互換）；<strong>第二層</strong>是這些污染物本身的 IARC 致癌分級與毒理機制；<strong>第三層</strong>是尚無腰果殼直接實測、只能依形成條件推測的可能產物（例如二噁英），必須標示為「需實測確認」，不得寫成已證實排放。表 2 依此整理。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p>Tính gây ung thư của đốt vỏ hạt điều, cốt lõi không nằm ở câu “bản thân vỏ có độc”, mà ở việc đốt <strong>chuyển hóa</strong> phenol chuỗi dài trong nguyên liệu (axit anacardic, cardanol, cardol) <strong>thành một nhóm hợp chất khác</strong>: khử carboxyl, khử alkyl và đứt chuỗi bên tạo benzen, 1,3-butadien, styren và các phân tử nhỏ khác, mảnh thơm ngưng tụ thứ cấp tạo hydrocarbon thơm đa vòng (PAH), carbon và nhựa chưa cháy hết ngưng kết thành PM<sub>2.5</sub> và carbon đen đồng thời hấp phụ PAH và kim loại<sup><a href="#sources">[6][8]</a></sup>. Vì vậy bằng chứng phải đọc theo ba tầng: <strong>tầng thứ nhất</strong> là đo đạc trực tiếp khi đốt/rang vỏ hạt điều (ống khói, khu vực làm việc hoặc lò phản ứng phòng thí nghiệm, vị trí lấy mẫu khác nhau, không thể thay thế nhau); <strong>tầng thứ hai</strong> là phân cấp gây ung thư IARC và cơ chế độc học của chính các chất ô nhiễm đó; <strong>tầng thứ ba</strong> là sản phẩm có thể có nhưng chưa có đo đạc trực tiếp trên vỏ hạt điều, chỉ suy đoán theo điều kiện hình thành (ví dụ dioxin), phải ghi là “cần đo đạc xác nhận”, không được viết thành phát thải đã chứng minh. Bảng 2 tổng hợp theo cách này.</p></div>
+      </div>
+      <div class="table-block">
+        <p class="table-title">表 2　主要致癌／毒性污染物：形成路徑、IARC 分級、機制與腰果殼實測證據</p>
+        <p class="table-title-vi" lang="vi">Bảng 2. Chất ô nhiễm gây ung thư/độc chính: con đường hình thành, phân cấp IARC, cơ chế và bằng chứng đo đạc trên vỏ hạt điều</p>
+        <table>
+          <thead><tr>
+            <th><span class="zh-inline">污染物</span> <span class="vi-inline" lang="vi">Chất ô nhiễm</span></th>
+            <th><span class="zh-inline">來源／形成路徑</span> <span class="vi-inline" lang="vi">Nguồn / con đường hình thành</span></th>
+            <th>IARC</th>
+            <th><span class="zh-inline">靶器官與作用機制</span> <span class="vi-inline" lang="vi">Cơ quan đích và cơ chế</span></th>
+            <th><span class="zh-inline">腰果殼實測證據</span> <span class="vi-inline" lang="vi">Bằng chứng đo đạc vỏ hạt điều</span></th>
+          </tr></thead>
+          <tbody>
+            <tr>
+              <td data-label="污染物 / Chất ô nhiễm"><span class="zh-inline"><strong>苯</strong>（benzene）</span><br><span class="vi-inline" lang="vi"><strong>Benzen</strong> (benzene)</span></td>
+              <td data-label="形成路徑 / Hình thành"><span class="zh-inline">酚類脫羧、脫烷基裂解；富燃料缺氧區生成</span><br><span class="vi-inline" lang="vi">Phenol khử carboxyl, khử alkyl phân mảnh; tạo ở vùng giàu nhiên liệu thiếu oxy</span></td>
+              <td data-label="IARC"><strong>Group 1</strong></td>
+              <td data-label="機制 / Cơ chế"><span class="zh-inline">骨髓；代謝成酚、氫醌、苯醌等，致染色體損傷、造血毒性與急性骨髓性白血病</span><br><span class="vi-inline" lang="vi">Tủy xương; chuyển hóa thành phenol, hydroquinon, benzoquinon, gây tổn thương nhiễm sắc thể, độc tạo máu và bạch cầu cấp dòng tủy</span></td>
+              <td data-label="實測 / Đo đạc"><span class="zh-inline"><strong>246.60 mg/Nm³</strong>，工業煙囪等速採樣、直接燃燒（布吉納法索，2025）[6]</span><br><span class="vi-inline" lang="vi"><strong>246,60 mg/Nm³</strong>, lấy mẫu đẳng tốc ống khói công nghiệp, đốt trực tiếp (Burkina Faso, 2025) [6]</span></td>
+            </tr>
+            <tr>
+              <td data-label="污染物 / Chất ô nhiễm"><span class="zh-inline"><strong>1,3-丁二烯</strong></span><br><span class="vi-inline" lang="vi"><strong>1,3-Butadien</strong></span></td>
+              <td data-label="形成路徑 / Hình thành"><span class="zh-inline">C15 不飽和側鏈斷裂與小分子重組</span><br><span class="vi-inline" lang="vi">Đứt chuỗi bên C15 không bão hòa và tái hợp phân tử nhỏ</span></td>
+              <td data-label="IARC"><strong>Group 1</strong></td>
+              <td data-label="機制 / Cơ chế"><span class="zh-inline">淋巴造血系統；環氧化代謝物（尤其二環氧丁烷）致 DNA 交聯與突變，與白血病／淋巴瘤相關</span><br><span class="vi-inline" lang="vi">Hệ lympho-tạo máu; chất chuyển hóa epoxit (đặc biệt diepoxybutan) gây liên kết chéo DNA và đột biến, liên quan bạch cầu/u lympho</span></td>
+              <td data-label="實測 / Đo đạc"><span class="zh-inline"><strong>22.50 mg/Nm³</strong>，同上工業煙囪直接燃燒 [6]</span><br><span class="vi-inline" lang="vi"><strong>22,50 mg/Nm³</strong>, cùng ống khói công nghiệp đốt trực tiếp như trên [6]</span></td>
+            </tr>
+            <tr>
+              <td data-label="污染物 / Chất ô nhiễm"><span class="zh-inline"><strong>苯乙烯</strong>（styrene）</span><br><span class="vi-inline" lang="vi"><strong>Styren</strong> (styrene)</span></td>
+              <td data-label="形成路徑 / Hình thành"><span class="zh-inline">芳香酚類裂解與側鏈反應</span><br><span class="vi-inline" lang="vi">Phân mảnh phenol thơm và phản ứng chuỗi bên</span></td>
+              <td data-label="IARC"><strong>Group 2A</strong></td>
+              <td data-label="機制 / Cơ chế"><span class="zh-inline">淋巴造血系統（人類證據有限）；代謝成 styrene oxide 具基因毒性；另有眼鼻刺激與中樞神經效應</span><br><span class="vi-inline" lang="vi">Hệ lympho-tạo máu (bằng chứng ở người còn hạn chế); chuyển hóa thành styrene oxide có độc gen; ngoài ra kích ứng mắt mũi và tác động thần kinh trung ương</span></td>
+              <td data-label="實測 / Đo đạc"><span class="zh-inline"><strong>20.54 mg/Nm³</strong>，同上工業煙囪直接燃燒；HQ 5.8×10⁻⁴ [6]</span><br><span class="vi-inline" lang="vi"><strong>20,54 mg/Nm³</strong>, cùng ống khói công nghiệp đốt trực tiếp như trên; HQ 5,8×10⁻⁴ [6]</span></td>
+            </tr>
+            <tr>
+              <td data-label="污染物 / Chất ô nhiễm"><span class="zh-inline"><strong>PAH 與 benzo[a]pyrene（BaP）</strong></span><br><span class="vi-inline" lang="vi"><strong>PAH và benzo[a]pyrene (BaP)</strong></span></td>
+              <td data-label="形成路徑 / Hình thành"><span class="zh-inline">芳香碎片在缺氧高溫下二次縮合、環化長大；多吸附於煙炱</span><br><span class="vi-inline" lang="vi">Mảnh thơm ngưng tụ thứ cấp, vòng hóa lớn dần ở nhiệt độ cao thiếu oxy; phần lớn hấp phụ trên muội</span></td>
+              <td data-label="IARC"><span class="zh-inline">BaP <strong>Group 1</strong>；個別 PAH 分級不一</span><br><span class="vi-inline" lang="vi">BaP <strong>Group 1</strong>; từng PAH phân cấp khác nhau</span></td>
+              <td data-label="機制 / Cơ chế"><span class="zh-inline">肺、皮膚、膀胱等；BaP 經 CYP1A1/1B1 代謝活化成二醇環氧化物（BPDE），與 DNA 共價結合形成加合物致突變</span><br><span class="vi-inline" lang="vi">Phổi, da, bàng quang; BaP được CYP1A1/1B1 hoạt hóa chuyển hóa thành diol epoxit (BPDE), gắn cộng hóa trị với DNA tạo chất cộng gây đột biến</span></td>
+              <td data-label="實測 / Đo đạc"><span class="zh-inline">手工烘烤區檢出 12 種可能致突變／致癌 PAH、BaP 當量致癌效力顯著 [8]；實驗室反應器氣態分率 BaP 0.170 µg/m³、chrysene 0.880 µg/m³（稀釋後樣品，非煙囪）[19]</span><br><span class="vi-inline" lang="vi">Khu rang thủ công phát hiện 12 PAH có thể gây đột biến/ung thư, hiệu lực gây ung thư tương đương BaP đáng kể [8]; phần khí lò phản ứng phòng thí nghiệm BaP 0,170 µg/m³, chrysene 0,880 µg/m³ (mẫu đã pha loãng, không phải ống khói) [19]</span></td>
+            </tr>
+            <tr>
+              <td data-label="污染物 / Chất ô nhiễm"><span class="zh-inline"><strong>PM<sub>2.5</sub>／黑碳</strong></span><br><span class="vi-inline" lang="vi"><strong>PM<sub>2.5</sub> / carbon đen</strong></span></td>
+              <td data-label="形成路徑 / Hình thành"><span class="zh-inline">未燃碳、焦油蒸氣冷凝、鹼金屬鹽氣膠；表面吸附 PAH 與金屬</span><br><span class="vi-inline" lang="vi">Carbon chưa cháy, hơi nhựa ngưng tụ, aerosol muối kim loại kiềm; bề mặt hấp phụ PAH và kim loại</span></td>
+              <td data-label="IARC"><span class="zh-inline">戶外空氣污染與其粒狀物成分 <strong>Group 1</strong></span><br><span class="vi-inline" lang="vi">Ô nhiễm không khí ngoài trời và thành phần hạt của nó <strong>Group 1</strong></span></td>
+              <td data-label="機制 / Cơ chế"><span class="zh-inline">肺泡與心血管系統；深入肺泡、引發氧化壓力與慢性發炎，超細粒可跨越氣血屏障；同時是 PAH／金屬進入深肺的載體</span><br><span class="vi-inline" lang="vi">Phế nang và hệ tim mạch; đi sâu vào phế nang, gây stress oxy hóa và viêm mạn, hạt siêu mịn có thể qua hàng rào khí-máu; đồng thời là vật mang PAH/kim loại vào sâu trong phổi</span></td>
+              <td data-label="實測 / Đo đạc"><span class="zh-inline">手工烘烤作業區 PM<sub>2.5</sub> 月均 <strong>1,022–2,124 µg/m³</strong>、黑碳 69–364 µg/m³（作業區環境濃度，非煙囪）[8]；小型鍋爐煙囪總 PM 992–1,270 mg/Nm³（燒烘烤殼）[7]</span><br><span class="vi-inline" lang="vi">Khu làm việc rang thủ công PM<sub>2.5</sub> trung bình tháng <strong>1.022–2.124 µg/m³</strong>, carbon đen 69–364 µg/m³ (nồng độ môi trường khu làm việc, không phải ống khói) [8]; tổng PM ống khói nồi hơi nhỏ 992–1.270 mg/Nm³ (đốt vỏ rang) [7]</span></td>
+            </tr>
+            <tr>
+              <td data-label="污染物 / Chất ô nhiễm"><span class="zh-inline"><strong>酚類</strong>（phenol、cardanol、cardol、腰果酸熱分解產物）</span><br><span class="vi-inline" lang="vi"><strong>Phenol</strong> (phenol, cardanol, cardol, sản phẩm nhiệt phân axit anacardic)</span></td>
+              <td data-label="形成路徑 / Hình thành"><span class="zh-inline">CNSL 受熱滲出、揮發與未燃盡逸散；原料本身即含三至三成五酚類油</span><br><span class="vi-inline" lang="vi">CNSL gặp nhiệt rỉ ra, bay hơi và thoát ra khi chưa cháy hết; bản thân nguyên liệu chứa hơn ba phần mười dầu phenol</span></td>
+              <td data-label="IARC"><span class="zh-inline">phenol Group 3（無法分類）；cardanol／腰果酸未經 IARC 分級，<strong>非已證實人類致癌物</strong></span><br><span class="vi-inline" lang="vi">Phenol Group 3 (không thể phân loại); cardanol/axit anacardic chưa được IARC phân cấp, <strong>không phải chất gây ung thư ở người đã chứng minh</strong></span></td>
+              <td data-label="機制 / Cơ chế"><span class="zh-inline">皮膚與呼吸道；酸性與刺激性致接觸性皮膚炎、化學灼傷、眼鼻與氣道刺激</span><br><span class="vi-inline" lang="vi">Da và đường hô hấp; tính axit và kích ứng gây viêm da tiếp xúc, bỏng hóa chất, kích ứng mắt mũi và đường thở</span></td>
+              <td data-label="實測 / Đo đạc"><span class="zh-inline">剝殼工人皮膚炎盛行率 88.39% [10]；熱解液體煙酚含量 36.6%（400&nbsp;°C，熱解液組成非煙囪濃度）[17]</span><br><span class="vi-inline" lang="vi">Tỷ lệ viêm da ở công nhân bóc vỏ 88,39% [10]; hàm lượng phenol khói lỏng nhiệt phân 36,6% (400&nbsp;°C, thành phần dịch nhiệt phân không phải nồng độ ống khói) [17]</span></td>
+            </tr>
+            <tr>
+              <td data-label="污染物 / Chất ô nhiễm"><span class="zh-inline"><strong>一氧化碳（CO）</strong></span><br><span class="vi-inline" lang="vi"><strong>Carbon monoxide (CO)</strong></span></td>
+              <td data-label="形成路徑 / Hình thành"><span class="zh-inline">揮發分缺氧不完全燃燒；投料暴衝時峰值最高</span><br><span class="vi-inline" lang="vi">Đốt không hoàn toàn chất bay hơi thiếu oxy; đỉnh cao nhất khi bùng cấp liệu</span></td>
+              <td data-label="IARC"><span class="zh-inline">非致癌物；急性毒性</span><br><span class="vi-inline" lang="vi">Không phải chất gây ung thư; độc cấp tính</span></td>
+              <td data-label="機制 / Cơ chế"><span class="zh-inline">血液、腦、心臟；與血紅素親和力約為氧的 240 倍，形成碳氧血紅素並阻礙氧釋放，致組織缺氧 [26]</span><br><span class="vi-inline" lang="vi">Máu, não, tim; ái lực với hemoglobin khoảng 240 lần oxy, tạo carboxyhemoglobin và cản trở giải phóng oxy, gây thiếu oxy mô [26]</span></td>
+              <td data-label="實測 / Đo đạc"><span class="zh-inline">實驗室反應器煙道 CO 峰值 18,900 ppm；稀釋後暴露艙 10.1±0.4 ppm [19]（實驗室設備，非工業鍋爐常態值）</span><br><span class="vi-inline" lang="vi">Đỉnh CO đường khói lò phản ứng phòng thí nghiệm 18.900 ppm; buồng phơi nhiễm sau pha loãng 10,1±0,4 ppm [19] (thiết bị phòng thí nghiệm, không phải giá trị thường của nồi hơi công nghiệp)</span></td>
+            </tr>
+            <tr>
+              <td data-label="污染物 / Chất ô nhiễm"><span class="zh-inline"><strong>甲醛／丙烯醛</strong></span><br><span class="vi-inline" lang="vi"><strong>Formaldehyde / acrolein</strong></span></td>
+              <td data-label="形成路徑 / Hình thành"><span class="zh-inline">含氧揮發分與側鏈不完全氧化</span><br><span class="vi-inline" lang="vi">Oxy hóa không hoàn toàn chất bay hơi chứa oxy và chuỗi bên</span></td>
+              <td data-label="IARC"><span class="zh-inline">甲醛 <strong>Group 1</strong>；丙烯醛 <strong>Group 2A</strong></span><br><span class="vi-inline" lang="vi">Formaldehyde <strong>Group 1</strong>; acrolein <strong>Group 2A</strong></span></td>
+              <td data-label="機制 / Cơ chế"><span class="zh-inline">鼻咽、氣道；強刺激性，甲醛與鼻咽癌及白血病相關</span><br><span class="vi-inline" lang="vi">Mũi họng, đường thở; kích ứng mạnh, formaldehyde liên quan ung thư vòm họng và bạch cầu</span></td>
+              <td data-label="實測 / Đo đạc"><span class="zh-inline">僅實驗室反應器氣態分率檢出：甲醛 0.430、丙烯醛 0.173、乙醛 1.306 µg/m³（稀釋樣品）[19]；<strong>無工業鍋爐煙囪實測</strong></span><br><span class="vi-inline" lang="vi">Chỉ phát hiện ở phần khí lò phản ứng phòng thí nghiệm: formaldehyde 0,430, acrolein 0,173, acetaldehyde 1,306 µg/m³ (mẫu pha loãng) [19]; <strong>chưa có đo đạc ống khói nồi hơi công nghiệp</strong></span></td>
+            </tr>
+            <tr>
+              <td data-label="污染物 / Chất ô nhiễm"><span class="zh-inline"><strong>二噁英（PCDD/F）</strong></span><br><span class="vi-inline" lang="vi"><strong>Dioxin (PCDD/F)</strong></span></td>
+              <td data-label="形成路徑 / Hình thành"><span class="zh-inline">理論路徑：氯＋酚類前驅物＋飛灰未燃碳，在煙氣冷卻約 200–400&nbsp;°C 區間經表面催化／de novo 合成</span><br><span class="vi-inline" lang="vi">Con đường lý thuyết: clo + tiền chất phenol + carbon chưa cháy trong tro bay, tổng hợp xúc tác bề mặt/de novo trong khoảng khói nguội khoảng 200–400&nbsp;°C</span></td>
+              <td data-label="IARC"><span class="zh-inline">2,3,7,8-TCDD <strong>Group 1</strong></span><br><span class="vi-inline" lang="vi">2,3,7,8-TCDD <strong>Group 1</strong></span></td>
+              <td data-label="機制 / Cơ chế"><span class="zh-inline">多器官；活化 AhR、干擾內分泌與免疫，持久性累積於脂肪</span><br><span class="vi-inline" lang="vi">Nhiều cơ quan; hoạt hóa AhR, rối loạn nội tiết và miễn dịch, tích lũy bền trong mỡ</span></td>
+              <td data-label="實測 / Đo đạc"><span class="zh-inline"><strong>無腰果殼燃燒直接實測</strong>；僅能依燃料氯（單一樣本 0.52% [1]）與酚類前驅物推測可能，須以等速採樣測 PCDD/F 毒性當量（TEQ）確認</span><br><span class="vi-inline" lang="vi"><strong>Chưa có đo đạc trực tiếp khi đốt vỏ hạt điều</strong>; chỉ suy đoán khả năng theo clo nhiên liệu (một mẫu đơn lẻ 0,52% [1]) và tiền chất phenol, phải lấy mẫu đẳng tốc đo đương lượng độc PCDD/F (TEQ) để xác nhận</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="table-note"><span class="zh-inline">註：IARC 分級表示「致癌證據強度」，不是毒性強弱排序，也不是個人罹癌機率；Group 1 只表示證據充分。煙囪濃度（mg/Nm³）經大氣稀釋後不等於居民暴露濃度，作業區濃度（µg/m³）也不等於煙囪濃度，兩者不可直接換算比較。分級依據 IARC Monographs 分類清單 [22]。</span><br><span class="vi-inline" lang="vi">Lưu ý: Phân cấp IARC biểu thị “mức độ bằng chứng gây ung thư”, không phải xếp hạng độc tính mạnh yếu, cũng không phải xác suất mắc ung thư của cá nhân; Group 1 chỉ nghĩa là bằng chứng đầy đủ. Nồng độ ống khói (mg/Nm³) sau pha loãng khí quyển không bằng nồng độ phơi nhiễm của cư dân, nồng độ khu làm việc (µg/m³) cũng không bằng nồng độ ống khói, hai loại không thể trực tiếp quy đổi so sánh. Phân cấp dựa trên danh mục phân loại IARC Monographs [22].</span></p>
+      </div>
+      <div class="pair">
+        <div class="zh"><p><strong>機制層次：為什麼這些分子特別危險。</strong>苯本身不是直接毒物，危險來自代謝活化：肝臟 CYP2E1 將苯氧化為苯環氧化物，再生成酚、氫醌、兒茶酚與苯醌等代謝物，進入骨髓後干擾造血幹細胞、造成染色體斷裂與基因組不穩定，最終與急性骨髓性白血病及骨髓造血毒性相連<sup><a href="#sources">[23]</a></sup>。1,3-丁二烯經環氧化生成具雙功能反應性的二環氧丁烷，可同時攻擊 DNA 兩處形成交聯，修復錯誤即留下突變，這與其淋巴造血系統癌症證據一致。BaP 則是典型前致癌物：本身反應性低，但被 CYP1A1/1B1 兩步氧化並經環氧化物水解酶處理後生成二醇環氧化物 BPDE，BPDE 與 DNA 鳥嘌呤共價結合形成 bulky 加合物，複製時造成鹼基錯配突變<sup><a href="#sources">[24]</a></sup>。PM<sub>2.5</sub> 在此扮演運輸者：PAH 與金屬吸附在黑碳表面，隨粒徑深入肺泡、在肺內緩慢釋放，使「劑量」不只取決於煙氣濃度，也取決於粒徑與沉積位置。換句話說，腰果殼煙氣同時包含<strong>氣態基因毒物（苯、丁二烯）＋粒態基因毒物載體（PM<sub>2.5</sub> 上的 PAH）＋急性毒物（CO）＋刺激物（酚類、醛類）</strong>，四條毒性路徑疊加，而非單一污染物問題。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p><strong>Tầng cơ chế: vì sao các phân tử này đặc biệt nguy hiểm.</strong> Bản thân benzen không phải độc tố trực tiếp, nguy hiểm đến từ hoạt hóa chuyển hóa: CYP2E1 ở gan oxy hóa benzen thành benzen epoxit, rồi tạo phenol, hydroquinon, catechol, benzoquinon và các chất chuyển hóa khác, vào tủy xương gây rối loạn tế bào gốc tạo máu, đứt nhiễm sắc thể và bất ổn bộ gen, cuối cùng liên quan bạch cầu cấp dòng tủy và độc tạo máu tủy xương<sup><a href="#sources">[23]</a></sup>. 1,3-Butadien qua epoxit hóa tạo diepoxybutan có phản ứng hai chức năng, có thể tấn công đồng thời hai vị trí trên DNA tạo liên kết chéo, sửa chữa sai sẽ để lại đột biến, điều này nhất quán với bằng chứng ung thư hệ lympho-tạo máu của nó. BaP là tiền chất gây ung thư điển hình: bản thân ít phản ứng, nhưng được CYP1A1/1B1 oxy hóa hai bước và qua epoxit hydrolase tạo diol epoxit BPDE, BPDE gắn cộng hóa trị với guanin của DNA tạo chất cộng cồng kềnh, khi sao chép gây đột biến bắt cặp base sai<sup><a href="#sources">[24]</a></sup>. PM<sub>2.5</sub> ở đây đóng vai trò vật vận chuyển: PAH và kim loại hấp phụ trên bề mặt carbon đen, theo kích thước hạt đi sâu vào phế nang, giải phóng chậm trong phổi, khiến “liều” không chỉ phụ thuộc nồng độ khói mà còn kích thước hạt và vị trí lắng đọng. Nói cách khác, khói vỏ hạt điều đồng thời chứa <strong>độc gen dạng khí (benzen, butadien) + vật mang độc gen dạng hạt (PAH trên PM<sub>2.5</sub>) + độc cấp tính (CO) + chất kích ứng (phenol, aldehyde)</strong>, bốn con đường độc tính chồng lên nhau, chứ không phải vấn đề một chất ô nhiễm đơn lẻ.</p></div>
+      </div>
+      <div class="pair">
+        <div class="zh"><p><strong>人體生物標誌證據：暴露已進入體內並伴隨基因損傷訊號。</strong>巴西手工烘烤工人的研究（Galvão et al. 2017）同時量測暴露與效應生物標誌：工人尿液 1-hydroxypyrene（1-OHP，PAH 在體內的代謝產物）升高，證明 PAH 已被吸入並代謝；口腔黏膜細胞微核與核芽（染色體損傷指標）及細胞毒性指標均高於對照組，且 1-OHP 與微核頻率呈相關<sup><a href="#sources">[21]</a></sup>。更早的環境研究（2014）則在烘烤區顆粒中檢出 12 種 PAH、BaP 當量致癌效力顯示顯著癌症風險，植物微核試驗頻率為陰性對照的 2–7 倍<sup><a href="#sources">[8]</a></sup>。正確解讀是：這些是<strong>暴露＋早期基因毒性效應</strong>的證據鏈，不是「工人已罹癌」的證明；微核升高表示染色體損傷風險增加，與癌症之間仍隔著劑量、時間與個體差異。但它也排除了「煙只是難聞、無害」的說法——PAH 確實進入工人體內並伴隨可量測的 DNA 損傷指標。須再次強調：這是手工烘烤近距離暴露情境，不能把作業區濃度直接套到工業鍋爐周邊居民身上。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p><strong>Bằng chứng dấu ấn sinh học ở người: phơi nhiễm đã vào cơ thể và kèm tín hiệu tổn thương gen.</strong> Nghiên cứu công nhân rang thủ công Brazil (Galvão et al. 2017) đồng thời đo dấu ấn sinh học phơi nhiễm và hiệu ứng: 1-hydroxypyrene (1-OHP, sản phẩm chuyển hóa PAH trong cơ thể) trong nước tiểu công nhân tăng, chứng minh PAH đã được hít vào và chuyển hóa; vi nhân và chồi nhân tế bào niêm mạc miệng (chỉ số tổn thương nhiễm sắc thể) cùng chỉ số độc tế bào đều cao hơn nhóm đối chứng, và 1-OHP tương quan với tần suất vi nhân<sup><a href="#sources">[21]</a></sup>. Nghiên cứu môi trường sớm hơn (2014) phát hiện 12 PAH trong hạt khu rang, hiệu lực gây ung thư tương đương BaP cho thấy rủi ro ung thư đáng kể, tần suất thử nghiệm vi nhân thực vật gấp 2–7 lần đối chứng âm<sup><a href="#sources">[8]</a></sup>. Diễn giải đúng là: đây là chuỗi bằng chứng <strong>phơi nhiễm + hiệu ứng độc gen sớm</strong>, không phải chứng minh “công nhân đã mắc ung thư”; vi nhân tăng nghĩa là rủi ro tổn thương nhiễm sắc thể tăng, giữa đó với ung thư vẫn còn liều, thời gian và khác biệt cá thể. Nhưng nó cũng loại trừ cách nói “khói chỉ khó ngửi, vô hại” — PAH thực sự vào cơ thể công nhân và kèm chỉ số tổn thương DNA đo được. Cần nhấn mạnh lại: đây là tình huống phơi nhiễm gần khi rang thủ công, không thể áp trực tiếp nồng độ khu làm việc lên cư dân quanh nồi hơi công nghiệp.</p></div>
+      </div>
+      <div class="pair">
+        <div class="zh"><p><strong>風險數字如何判讀。</strong>Bagoro et al.（2025）以擴散模式推估煙囪下風 500&nbsp;m 居民的終生暴露，苯＋1,3-丁二烯總致癌風險 ERI = 1.86×10⁻⁵<sup><a href="#sources">[6]</a></sup>，換算約為<strong>每百萬人終生超額 18.6 例</strong>的模式估計，高於該研究採用的 10⁻⁵（每百萬人 10 例）門檻；這是特定廠址、煙囪高度、氣象與暴露假設下的推估，不是實測罹癌率，也不能外推到所有腰果殼鍋爐。同一研究中甲苯 HQ 4.38×10⁻⁵、苯乙烯 HQ 5.8×10⁻⁴ 遠低於 1，只表示<strong>該模式下這兩種物質的非致癌風險未超門檻</strong>，不能推論整體煙氣安全——因為致癌風險由苯與丁二烯主導，且 PAH、PM<sub>2.5</sub>、酚類與 CO 並未納入該 HQ 計算。WHO 對苯的立場是<strong>無安全暴露閾值</strong>：空氣苯濃度 1.7&nbsp;µg/m³ 約對應 10⁻⁵ 的終生白血病超額風險<sup><a href="#sources">[27]</a></sup>；煙囪口 246.60&nbsp;mg/Nm³ 是未稀釋濃度，與居民實際吸入濃度之間隔著煙囪高度、風向、距離與防制設備，兩者不可直接相比，但也正因無閾值，任何可避免的苯排放增加都對應風險增加。實際風險 = 濃度 × 暴露時間 × 距離衰減 × 防制效率，缺一不可。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p><strong>Cách diễn giải con số rủi ro.</strong> Bagoro et al. (2025) dùng mô hình khuếch tán ước tính phơi nhiễm trọn đời của cư dân ở 500&nbsp;m dưới gió ống khói, tổng rủi ro ung thư benzen + 1,3-butadien ERI = 1,86×10⁻⁵<sup><a href="#sources">[6]</a></sup>, quy đổi khoảng <strong>18,6 ca vượt trội trọn đời trên mỗi triệu người</strong> theo ước tính mô hình, cao hơn ngưỡng 10⁻⁵ (10 ca trên mỗi triệu người) mà nghiên cứu đó áp dụng; đây là ước tính dưới địa điểm, chiều cao ống khói, khí tượng và giả định phơi nhiễm cụ thể, không phải tỷ lệ mắc ung thư đo thực tế, cũng không thể ngoại suy cho mọi nồi hơi vỏ hạt điều. Trong cùng nghiên cứu, HQ toluen 4,38×10⁻⁵, HQ styren 5,8×10⁻⁴ thấp hơn nhiều so với 1, chỉ nghĩa là <strong>rủi ro phi ung thư của hai chất này dưới mô hình đó chưa vượt ngưỡng</strong>, không thể suy ra toàn bộ khói an toàn — vì rủi ro ung thư do benzen và butadien chi phối, và PAH, PM<sub>2.5</sub>, phenol, CO không được đưa vào phép tính HQ đó. Lập trường của WHO đối với benzen là <strong>không có ngưỡng phơi nhiễm an toàn</strong>: nồng độ benzen trong không khí 1,7&nbsp;µg/m³ khoảng tương ứng rủi ro bạch cầu vượt trội trọn đời 10⁻⁵<sup><a href="#sources">[27]</a></sup>; 246,60&nbsp;mg/Nm³ ở miệng ống khói là nồng độ chưa pha loãng, giữa nó với nồng độ cư dân thực tế hít vào còn chiều cao ống khói, hướng gió, khoảng cách và thiết bị kiểm soát, hai bên không thể so sánh trực tiếp, nhưng cũng chính vì không có ngưỡng, bất kỳ tăng phát thải benzen tránh được nào cũng tương ứng tăng rủi ro. Rủi ro thực tế = nồng độ × thời gian phơi nhiễm × suy giảm theo khoảng cách × hiệu quả kiểm soát, thiếu một cũng không được.</p></div>
+      </div>
+      <div class="note">
+        <div class="zh"><p><strong>原料毒性 ≠ 燃燒產物致癌性。</strong>CNSL 本身的證據最明確的是刺激性與接觸性皮膚炎（見 2.6）；基因毒性方面，細胞／動物實驗結果不一致：小鼠口服天然 CNSL 高劑量（34.7、69.5&nbsp;mg/kg）與 cardanol 各劑量在彗星試驗顯示骨髓細胞 DNA 損傷，但工業 CNSL 未顯示，且三者皆無微核突變效應<sup><a href="#sources">[25]</a></sup>，其他體外試驗亦有非致突變結果。這些是口服／體外劑量，不能換算吸入風險，更不足以把 CNSL 或 cardanol 稱為已證實的人類致癌物。本報告的致癌性結論建立在<strong>燃燒產物</strong>——苯、1,3-丁二烯、PAH/BaP 與 PM<sub>2.5</sub>——的實測與 IARC 分級上；混淆兩者，會同時高估原料、又低估煙氣。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p><strong>Độc tính nguyên liệu ≠ tính gây ung thư của sản phẩm đốt.</strong> Bằng chứng rõ nhất của bản thân CNSL là kích ứng và viêm da tiếp xúc (xem 2.6); về độc gen, kết quả thí nghiệm tế bào/động vật không nhất quán: chuột uống CNSL tự nhiên liều cao (34,7, 69,5&nbsp;mg/kg) và cardanol ở mọi liều cho thấy tổn thương DNA tế bào tủy xương trong thử nghiệm comet, nhưng CNSL công nghiệp không cho thấy, và cả ba đều không có hiệu ứng đột biến vi nhân<sup><a href="#sources">[25]</a></sup>, các thử nghiệm in vitro khác cũng có kết quả không gây đột biến. Đây là liều uống/in vitro, không thể quy đổi thành rủi ro hít vào, càng không đủ để gọi CNSL hoặc cardanol là chất gây ung thư ở người đã chứng minh. Kết luận gây ung thư của báo cáo này dựa trên đo đạc và phân cấp IARC của <strong>sản phẩm đốt</strong> — benzen, 1,3-butadien, PAH/BaP và PM<sub>2.5</sub>; lẫn lộn hai thứ sẽ đồng thời đánh giá quá cao nguyên liệu và đánh giá thấp khói.</p></div>
+      </div>
+      <h3><span class="num">2.4</span>NOx 與 SO₂：如實看待低硫（路徑 a）</h3>
+      <p class="h3-vi" lang="vi">2.4 NOx và SO₂: nhìn đúng mức lưu huỳnh thấp (con đường a)</p>
+      <div class="pair">
+        <div class="zh"><p>腰果殼硫含量低（單一樣本 0.11%，表 1），SO₂ 排放量因此有限：印度小型廠彙整資料中 SO₂ 與 NOx 排放量均低於 0.1&nbsp;kg/h、酚類化合物低於 0.01&nbsp;kg/h（小型批次設備的質量排放率，非濃度）<sup><a href="#sources">[7]</a></sup>。氮含量 0.39%–0.94%（不同樣本）<sup><a href="#sources">[1][2]</a></sup> 決定燃料型 NOx 的上限，高溫火焰區另有熱力型 NOx；兩者都不應誇大為腰果殼的主要污染。相對地，氯（單一樣本 0.52%）轉化的 HCl 與鹼金屬氯化物氣膠，才是酸性氣體與沉積腐蝕中更值得監測的項目——這也與第一部分的腐蝕機制互為表裡。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p>Hàm lượng lưu huỳnh của vỏ hạt điều thấp (một mẫu đơn lẻ 0,11%, Bảng 1), lượng phát thải SO₂ vì thế hạn chế: trong dữ liệu tổng hợp nhà máy nhỏ Ấn Độ, lượng phát thải SO₂ và NOx đều dưới 0,1&nbsp;kg/h, hợp chất phenol dưới 0,01&nbsp;kg/h (tốc độ phát thải khối lượng của thiết bị mẻ nhỏ, không phải nồng độ)<sup><a href="#sources">[7]</a></sup>. Hàm lượng nitơ 0,39%–0,94% (các mẫu khác nhau)<sup><a href="#sources">[1][2]</a></sup> quyết định giới hạn trên của NOx từ nhiên liệu, vùng lửa nhiệt độ cao còn có NOx nhiệt; cả hai không nên phóng đại thành ô nhiễm chính của vỏ hạt điều. Ngược lại, HCl chuyển hóa từ clo (một mẫu đơn lẻ 0,52%) và aerosol clorua kim loại kiềm mới là hạng mục đáng giám sát hơn trong khí axit và ăn mòn cặn bám — điều này cũng là hai mặt của cơ chế ăn mòn ở Phần I.</p></div>
+      </div>
+      <h3><span class="num">2.5</span>灰渣、堆置滲漏與水生毒性（路徑 b、c）</h3>
+      <p class="h3-vi" lang="vi">2.5 Tro xỉ, rò rỉ lưu trữ và độc tính thủy sinh (con đường b, c)</p>
+      <div class="pair">
+        <div class="zh"><p>燃燒後的灰渣量雖不大，但未燃碳含量高時（灰分研究指出腰果殼灰燒失量偏高，含未燃碳與揮發物<sup><a href="#sources">[18]</a></sup>），灰渣仍帶酚類殘留與鹼性鹽，露天堆置遇雨即產生含酚、含鉀的滲濾液。更嚴重的路徑在燃燒之前：原殼露天堆置會滲出 CNSL，文獻記載廢棄殼堆造成土壤酸化與火災風險<sup><a href="#sources">[4]</a></sup>。水生毒性有直接量測：技術級 CNSL（cardanol 為主）對水蚤 <em>Daphnia similis</em> 的 48 小時 EC50 僅 <strong>0.12&nbsp;mg/L</strong>（95% 信賴區間 0.09–0.15），對綠藻 <em>Pseudokirchneriella subcapitata</em> 亦屬 OECD 急性毒性最高等級 Acute I（≤1.0&nbsp;mg/L），對吳郭魚 <em>Oreochromis niloticus</em> 為 Acute III（&gt;10–100&nbsp;mg/L）<sup><a href="#sources">[9]</a></sup>。亦即，少量 CNSL 滲漏進入溝渠或池塘，即可能對浮游甲殼類造成急性毒性；這是堆置與運輸管理問題，不能靠煙囪治理解決。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p>Lượng tro xỉ sau đốt tuy không lớn, nhưng khi hàm lượng carbon chưa cháy cao (nghiên cứu tro chỉ ra tro vỏ hạt điều có tổn thất khi nung cao, chứa carbon chưa cháy và chất bay hơi<sup><a href="#sources">[18]</a></sup>), tro xỉ vẫn mang cặn phenol và muối kiềm, chất đống ngoài trời gặp mưa sẽ tạo nước rỉ chứa phenol và kali. Con đường nghiêm trọng hơn nằm trước khi đốt: vỏ nguyên chất đống ngoài trời rỉ CNSL, tài liệu ghi nhận đống vỏ thải gây axit hóa đất và rủi ro cháy<sup><a href="#sources">[4]</a></sup>. Độc tính thủy sinh có đo đạc trực tiếp: CNSL kỹ thuật (chủ yếu cardanol) có EC50 48 giờ đối với giáp xác <em>Daphnia similis</em> chỉ <strong>0,12&nbsp;mg/L</strong> (khoảng tin cậy 95%: 0,09–0,15), đối với tảo xanh <em>Pseudokirchneriella subcapitata</em> cũng thuộc cấp độc tính cấp cao nhất của OECD Acute I (≤1,0&nbsp;mg/L), đối với cá rô phi <em>Oreochromis niloticus</em> là Acute III (&gt;10–100&nbsp;mg/L)<sup><a href="#sources">[9]</a></sup>. Tức là, một lượng nhỏ CNSL rò rỉ vào mương hoặc ao có thể gây độc cấp tính cho giáp xác phù du; đây là vấn đề quản lý lưu trữ và vận chuyển, không thể giải quyết bằng xử lý ống khói.</p></div>
+      </div>
+      <div class="pair">
+        <div class="zh"><p>加工廢水（路徑 c）須與鍋爐排放分開計算。巴西腰果加工業廢水實測總酚 1.30&nbsp;mg/L（高於當地排放限值 0.5&nbsp;mg/L）、COD 1540&nbsp;mg/L、氯離子 876.7&nbsp;mg/L<sup><a href="#sources">[11]</a></sup>；印度小型廠蒸煮廢水約 200&nbsp;L/日、BOD 約 5000&nbsp;mg/L、COD 約 10000&nbsp;mg/L、油脂（多為酚類）約 200&nbsp;mg/L<sup><a href="#sources">[7]</a></sup>。這些數字來自蒸煮／脫油製程，不是燃燒；但若工廠以腰果殼為鍋爐燃料，廢水與煙氣往往同廠排放，環境評估時必須分源量測，否則會把製程酚負荷誤記到鍋爐頭上，或反之。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p>Nước thải chế biến (con đường c) phải tính riêng với khí thải nồi hơi. Nước thải ngành chế biến hạt điều Brazil đo được tổng phenol 1,30&nbsp;mg/L (cao hơn giới hạn xả thải địa phương 0,5&nbsp;mg/L), COD 1540&nbsp;mg/L, ion clo 876,7&nbsp;mg/L<sup><a href="#sources">[11]</a></sup>; nước thải hấp nấu của nhà máy nhỏ Ấn Độ khoảng 200&nbsp;L/ngày, BOD khoảng 5000&nbsp;mg/L, COD khoảng 10000&nbsp;mg/L, dầu mỡ (phần lớn là phenol) khoảng 200&nbsp;mg/L<sup><a href="#sources">[7]</a></sup>. Các con số này đến từ công đoạn hấp nấu/tách dầu, không phải đốt; nhưng nếu nhà máy dùng vỏ hạt điều làm nhiên liệu nồi hơi, nước thải và khói thường xả cùng một nhà máy, khi đánh giá môi trường phải đo riêng từng nguồn, nếu không sẽ ghi nhầm tải phenol của công đoạn lên nồi hơi, hoặc ngược lại.</p></div>
+      </div>
+      <h3><span class="num">2.6</span>職業接觸：皮膚炎與呼吸道危害</h3>
+      <p class="h3-vi" lang="vi">2.6 Tiếp xúc nghề nghiệp: viêm da và nguy hại đường hô hấp</p>
+      <div class="pair">
+        <div class="zh"><p>操作端的第一道暴露是皮膚。布吉納法索一間工廠手工剝殼站 112 名女性工人的調查中，皮膚病盛行率 98.21%、皮膚炎 88.39%，其中紅斑性接觸性皮膚炎 86.4%、化學灼傷 30.0%，受訪者多無個人防護裝備<sup><a href="#sources">[10]</a></sup>。這是剝殼作業而非鍋爐操作，但鍋爐進料、清灰與處理原殼／含油灰渣的人員接觸的是同一種 CNSL；腰果酸與 cardol 的刺激性與致敏性不會因換了工站而消失。呼吸道方面，腰果殼燃燒氣體分率（已濾除粒狀物）使小鼠肺力學、組織學與氧化壓力指標顯著改變<sup><a href="#sources">[19]</a></sup>；大鼠暴露 5 小時的研究亦見呼吸系統力學變化，且該實驗刻意將 CO 控制在 10&nbsp;ppm 以下<sup><a href="#sources">[20]</a></sup>——顯示危害不只來自 CO，氣態酚類、醛類與 VOC 本身即具呼吸毒性。動物實驗劑量不能直接換算人體風險，但足以否定「濾掉黑煙就安全」的假設。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p>Phơi nhiễm đầu tiên ở phía vận hành là da. Trong khảo sát 112 nữ công nhân tại trạm bóc vỏ thủ công của một nhà máy ở Burkina Faso, tỷ lệ mắc bệnh da là 98,21%, viêm da 88,39%, trong đó viêm da tiếp xúc ban đỏ 86,4%, bỏng hóa chất 30,0%, người được khảo sát phần lớn không có trang bị bảo hộ cá nhân<sup><a href="#sources">[10]</a></sup>. Đây là công đoạn bóc vỏ chứ không phải vận hành nồi hơi, nhưng nhân viên cấp liệu nồi hơi, vệ sinh tro và xử lý vỏ nguyên/tro chứa dầu tiếp xúc cùng một loại CNSL; tính kích ứng và gây dị ứng của axit anacardic và cardol không biến mất vì đổi trạm làm việc. Về đường hô hấp, phần khí của khói đốt vỏ hạt điều (đã lọc bỏ bụi hạt) làm thay đổi đáng kể cơ học phổi, mô học và chỉ số stress oxy hóa ở chuột<sup><a href="#sources">[19]</a></sup>; nghiên cứu phơi nhiễm 5 giờ trên chuột cống cũng thấy thay đổi cơ học hệ hô hấp, và thí nghiệm đó cố ý kiểm soát CO dưới 10&nbsp;ppm<sup><a href="#sources">[20]</a></sup> — cho thấy nguy hại không chỉ đến từ CO, bản thân phenol, aldehyde và VOC dạng khí đã có độc tính hô hấp. Liều thí nghiệm trên động vật không thể trực tiếp quy đổi thành rủi ro người, nhưng đủ để phủ định giả định “lọc hết khói đen là an toàn”.</p></div>
+      </div>
+      <div class="table-block">
+        <p class="table-title">表 3　排放與毒性數據（污染物＋數值＋設備／情境＋來源）</p>
+        <p class="table-title-vi" lang="vi">Bảng 3. Dữ liệu phát thải và độc tính (chất ô nhiễm + giá trị + thiết bị/tình huống + nguồn)</p>
+        <table>
+          <thead><tr>
+            <th><span class="zh-inline">污染物／指標</span> <span class="vi-inline" lang="vi">Chất ô nhiễm / chỉ số</span></th>
+            <th><span class="zh-inline">數值</span> <span class="vi-inline" lang="vi">Giá trị</span></th>
+            <th><span class="zh-inline">設備／情境</span> <span class="vi-inline" lang="vi">Thiết bị / tình huống</span></th>
+            <th><span class="zh-inline">來源</span> <span class="vi-inline" lang="vi">Nguồn</span></th>
+          </tr></thead>
+          <tbody>
+            <tr><td data-label="污染物 / Chất ô nhiễm">PM</td><td data-label="數值 / Giá trị">992–1270 mg/Nm³</td><td data-label="情境 / Tình huống"><span class="zh-inline">印度小型手工投料蒸汽鍋爐，燒烘烤殼，自然通風（CPCB 2010 彙整）</span><br><span class="vi-inline" lang="vi">Nồi hơi nhỏ Ấn Độ cấp liệu thủ công, đốt vỏ rang, thông gió tự nhiên (tổng hợp CPCB 2010)</span></td><td data-label="來源 / Nguồn">[7]</td></tr>
+            <tr><td data-label="污染物 / Chất ô nhiễm">PM</td><td data-label="數值 / Giá trị">382–535 mg/Nm³</td><td data-label="情境 / Tình huống"><span class="zh-inline">同上，燒脫油餅</span><br><span class="vi-inline" lang="vi">Như trên, đốt bánh tách dầu</span></td><td data-label="來源 / Nguồn">[7]</td></tr>
+            <tr><td data-label="污染物 / Chất ô nhiễm">PM<sub>2.5</sub> / <span class="zh-inline">黑碳</span><span class="vi-inline" lang="vi">carbon đen</span></td><td data-label="數值 / Giá trị">1022–2124 / 69–364 µg/m³</td><td data-label="情境 / Tình huống"><span class="zh-inline">巴西手工烘烤作業環境（非煙囪濃度），月份平均</span><br><span class="vi-inline" lang="vi">Môi trường rang thủ công Brazil (không phải nồng độ ống khói), trung bình tháng</span></td><td data-label="來源 / Nguồn">[8]</td></tr>
+            <tr><td data-label="污染物 / Chất ô nhiễm"><span class="zh-inline">苯／1,3-丁二烯／甲苯／苯乙烯</span><br><span class="vi-inline" lang="vi">Benzen / 1,3-butadien / toluen / styren</span></td><td data-label="數值 / Giá trị">246.60 / 22.50 / 99.27 / 20.54 mg/Nm³</td><td data-label="情境 / Tình huống"><span class="zh-inline">工業煙囪等速採樣，直接燃燒（布吉納法索，2025）</span><br><span class="vi-inline" lang="vi">Lấy mẫu đẳng tốc ống khói công nghiệp, đốt trực tiếp (Burkina Faso, 2025)</span></td><td data-label="來源 / Nguồn">[6]</td></tr>
+            <tr><td data-label="污染物 / Chất ô nhiễm"><span class="zh-inline">致癌風險 ERI（總）</span><br><span class="vi-inline" lang="vi">Rủi ro ung thư ERI (tổng)</span></td><td data-label="數值 / Giá trị">1.86×10⁻⁵</td><td data-label="情境 / Tình huống"><span class="zh-inline">擴散模式推估下風 500 m 居民暴露；門檻 10⁻⁵</span><br><span class="vi-inline" lang="vi">Mô hình khuếch tán ước tính cư dân 500 m dưới gió; ngưỡng 10⁻⁵</span></td><td data-label="來源 / Nguồn">[6]</td></tr>
+            <tr><td data-label="污染物 / Chất ô nhiễm">SO₂ / NOx</td><td data-label="數值 / Giá trị">&lt;0.1 kg/h</td><td data-label="情境 / Tình huống"><span class="zh-inline">印度小型批次設備質量排放率（非濃度）；燃料硫低</span><br><span class="vi-inline" lang="vi">Tốc độ phát thải khối lượng thiết bị mẻ nhỏ Ấn Độ (không phải nồng độ); lưu huỳnh nhiên liệu thấp</span></td><td data-label="來源 / Nguồn">[7]</td></tr>
+            <tr><td data-label="污染物 / Chất ô nhiễm"><span class="zh-inline">技術級 CNSL 水生毒性</span><br><span class="vi-inline" lang="vi">Độc tính thủy sinh CNSL kỹ thuật</span></td><td data-label="數值 / Giá trị">EC50-48h 0.12 mg/L</td><td data-label="情境 / Tình huống"><span class="zh-inline">水蚤 <em>Daphnia similis</em>；綠藻 Acute I、吳郭魚 Acute III（OECD 分級）</span><br><span class="vi-inline" lang="vi">Giáp xác <em>Daphnia similis</em>; tảo xanh Acute I, cá rô phi Acute III (phân cấp OECD)</span></td><td data-label="來源 / Nguồn">[9]</td></tr>
+            <tr><td data-label="污染物 / Chất ô nhiễm"><span class="zh-inline">加工廢水總酚／COD</span><br><span class="vi-inline" lang="vi">Tổng phenol / COD nước thải chế biến</span></td><td data-label="數值 / Giá trị">1.30 mg/L / 1540 mg/L</td><td data-label="情境 / Tình huống"><span class="zh-inline">巴西腰果加工業廢水（製程水，非鍋爐排放）</span><br><span class="vi-inline" lang="vi">Nước thải ngành chế biến hạt điều Brazil (nước công đoạn, không phải khí thải nồi hơi)</span></td><td data-label="來源 / Nguồn">[11]</td></tr>
+            <tr><td data-label="污染物 / Chất ô nhiễm"><span class="zh-inline">接觸性皮膚炎盛行率</span><br><span class="vi-inline" lang="vi">Tỷ lệ viêm da tiếp xúc</span></td><td data-label="數值 / Giá trị">88.39%</td><td data-label="情境 / Tình huống"><span class="zh-inline">布吉納法索手工剝殼站 112 名女性，多無防護裝備</span><br><span class="vi-inline" lang="vi">112 nữ công nhân trạm bóc vỏ thủ công Burkina Faso, phần lớn không có bảo hộ</span></td><td data-label="來源 / Nguồn">[10]</td></tr>
+          </tbody>
+        </table>
+        <p class="table-note"><span class="zh-inline">註：各列設備、基準（實際濃度／換算基準／環境濃度／模式推估）不同，不可直接互相比較；引用時須連同情境欄一併說明。</span><br><span class="vi-inline" lang="vi">Lưu ý: Thiết bị và chuẩn của mỗi hàng (nồng độ thực / chuẩn quy đổi / nồng độ môi trường / ước tính mô hình) khác nhau, không thể so sánh trực tiếp; khi trích dẫn phải nêu kèm cột tình huống.</span></p>
       </div>
     </section>
 
+    <section>
+      <h2>結論</h2>
+      <p class="h2-vi" lang="vi">Kết luận</p>
+      <div class="pair">
+        <div class="zh"><p>腰果殼的問題不是熱值不足，而是燃料中三成以上的酚類油與 72%–85% 的揮發分，使「燃燒」同時變成滲油、聚合結膠、揮發分暴衝與鹼金屬氯化物沉積的複合過程。對鍋爐，損害沿著進料堵塞→缺氧積碳→結渣積灰→氯致腐蝕的鏈條累積，最終表現為出力衰減、吹灰失效與非計畫停機；對環境，實測 PM 達數百至逾千 mg/Nm³（小型無除塵設備）、煙囪苯 246.60&nbsp;mg/Nm³ 與 1,3-丁二烯 22.50&nbsp;mg/Nm³（皆 IARC Group 1）、ERI 1.86×10⁻⁵ 的模式風險、PAH/BaP 與 PM<sub>2.5</sub> 的基因毒性證據鏈、以及 CNSL 對水蚤 EC50 僅 0.12&nbsp;mg/L 的水生毒性，共同說明未處理原殼直接燃燒的代價由設備、工人、周邊居民與水體分攤。任何採用決策都應先取得實際燃料的含油率、灰分與氯分析，並以試燒量測沉積與排放，而非引用單一樣本數字推定。</p></div>
+        <div class="vi" lang="vi"><span class="tag">Tiếng Việt</span><p>Vấn đề của vỏ hạt điều không phải thiếu nhiệt trị, mà là hơn ba phần mười dầu phenol và 72%–85% chất bay hơi trong nhiên liệu khiến “đốt” đồng thời trở thành quá trình phức hợp rỉ dầu, trùng hợp tạo keo, bùng chất bay hơi và lắng đọng clorua kim loại kiềm. Đối với nồi hơi, hư hại tích lũy dọc chuỗi tắc cấp liệu → thiếu oxy đóng muội → đóng xỉ bám tro → ăn mòn do clo, cuối cùng biểu hiện thành suy giảm công suất, thổi muội mất hiệu quả và dừng máy ngoài kế hoạch; đối với môi trường, PM đo thực tế đạt hàng trăm tới hơn nghìn mg/Nm³ (thiết bị nhỏ không lọc bụi), benzen ống khói 246,60&nbsp;mg/Nm³ và 1,3-butadien 22,50&nbsp;mg/Nm³ (đều IARC Group 1), rủi ro mô hình ERI 1,86×10⁻⁵, chuỗi bằng chứng độc gen của PAH/BaP và PM<sub>2.5</sub>, cùng độc tính thủy sinh của CNSL với EC50 đối với giáp xác chỉ 0,12&nbsp;mg/L, cùng cho thấy cái giá của đốt trực tiếp vỏ nguyên chưa xử lý do thiết bị, công nhân, cư dân xung quanh và thủy vực cùng gánh. Mọi quyết định áp dụng đều nên trước hết lấy phân tích hàm lượng dầu, tro và clo của nhiên liệu thực tế, đồng thời đốt thử đo cặn bám và phát thải, thay vì trích con số của một mẫu đơn lẻ để suy đoán.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="sources">資料來源</h2>
+      <p class="h2-vi" lang="vi">Nguồn tài liệu</p>
+      <ol class="sources">
+        <li>Kadjo et al. (2024), Characterization and optimization of the heat treatment of cashew nutshells, <em>AIMS Energy</em> 12(2). <a href="https://www.aimspress.com/aimspress-data/aimse/2024/2/PDF/energy-12-02-018.pdf" target="_blank" rel="noopener">aimspress.com</a></li>
+        <li>Chung et al. (2024), Pyrolysis of cashew nut shells — focus on extractives, <em>J. Anal. Appl. Pyrolysis</em> 179. <a href="https://www.biostar-afrique.org/en/content/download/5706/44213/version/2/file/Article-Scientifique_Kelly-Wen-Yee-Chung_Cirad.pdf" target="_blank" rel="noopener">biostar-afrique.org</a></li>
+        <li>Comparison between physico-chemical properties of technical and natural CNSL, <em>Polímeros</em> 21(2), 2011. <a href="https://www.redalyc.org/pdf/470/47019118012.pdf" target="_blank" rel="noopener">redalyc.org</a></li>
+        <li>Exploring the potential of cashew nutshells: a critical review, <em>BioResources</em> 19(3), 2024. <a href="https://bioresources.cnr.ncsu.edu/resources/exploring-the-potential-of-cashew-nutshells-a-critical-review-of-alternative-applications/" target="_blank" rel="noopener">bioresources.cnr.ncsu.edu</a></li>
+        <li>Wang et al. (2020), Characteristics of corrosion related to ash deposition on boiler heating surface during cofiring of coal and biomass, <em>J. Chemistry</em>. <a href="https://onlinelibrary.wiley.com/doi/10.1155/2020/1692598" target="_blank" rel="noopener">onlinelibrary.wiley.com</a></li>
+        <li>Bagoro et al. (2025), Energy valorization of cashew nut shells: VOC characterization and quantitative health risk assessment, <em>Int. J. Environ. Sci. Dev.</em> 16(6). <a href="https://www.ijesd.org/vol16/IJESD-V16N6-1550.pdf" target="_blank" rel="noopener">ijesd.org</a></li>
+        <li>A study on processing and environmental aspects of cashew industry in Srikakulam District（彙整 CPCB 2010 小型廠排放與廢水資料）, <em>Gradiva Review Journal</em> 11(10), 2025. <a href="https://gradivareview.net/wp-content/uploads/2025/11/31.GRJ8693.pdf" target="_blank" rel="noopener">gradivareview.net</a></li>
+        <li>Cashew nut roasting: chemical characterization of particulate matter and genotoxicity analysis, <em>Environ. Res.</em> 2014（摘要見 OSTI）. <a href="https://www.osti.gov/etdeweb/biblio/22337285" target="_blank" rel="noopener">osti.gov</a></li>
+        <li>Jorge et al. (2022), Ecotoxicological evaluation of products obtained from technical CNSL, <em>Ecologies</em> 3(2). <a href="https://www.mdpi.com/2673-4133/3/2/13" target="_blank" rel="noopener">mdpi.com</a></li>
+        <li>Andonaba et al. (2017), Skin damage observed in women in the hand craft shelling chain of cashew nuts, Bobo-Dioulasso, <em>J. Cosmet. Dermatol. Sci. Appl.</em> 7. <a href="https://www.researchgate.net/publication/319673509_Skin_Damage_and_Aesthetic_Disadvantage_Observed_in_Women_in_the_Hand_Craft_Shelling_Chain_of_Cashew_Nuts_in_a_Factory_to_Bobo-Dioulasso_Burkina_Faso" target="_blank" rel="noopener">researchgate.net</a></li>
+        <li>Performance of (in)active anodic materials for electrooxidation of phenolic wastewaters from cashew-nut processing industry, <em>Chemosphere</em> 2018. <a href="https://www.sciencedirect.com/science/article/pii/S0045653518302376" target="_blank" rel="noopener">sciencedirect.com</a></li>
+        <li>越南資源環境部通函 07/2007/TT-BTNMT（腰果加工設施廢水／廢氣監測項目）. <a href="https://dulieuphapluat.vn/van-ban/tai-nguyen-moi-truong-van-ban/circular-072007tt-btnmt-guiding-the-classification-and-decision-on-the-list-of-establishments-causing-environmental-pollution-that-need-to-be-handled-issued-by-the-ministry-of-natural-resources-and-environment-1009712.html" target="_blank" rel="noopener">dulieuphapluat.vn</a></li>
+        <li>Implementation assessment of calcined and uncalcined cashew nut-shell ash in self-compacting concrete, <em>J. Build. Pathol. Rehabil.</em> 2022. <a href="https://link.springer.com/article/10.1007/s41062-022-00907-8" target="_blank" rel="noopener">link.springer.com</a></li>
+        <li>Performance evaluation of cashew nutshell ash aiming their use in cement composites, <em>Int. J. Environ. Sci.</em> 11(22s), 2025. <a href="https://ir.vistas.ac.in/16346/1/IJES-V11-22s-2025-221.pdf" target="_blank" rel="noopener">ir.vistas.ac.in</a></li>
+        <li>商業規格（輔助參考）：Cashew nut shell cake 產品規格，含灰熔融特性單一樣本. <a href="https://www.indiamart.com/rkagroprocessing/cashew-nut-shell-cake.html" target="_blank" rel="noopener">indiamart.com</a></li>
+        <li>GIZ/ComCashew (2019), Guidebook on the Cashew Processing Process. <a href="https://oscarcashewtech.com/newsletter/guide-book-on-cashew-processing-process.pdf" target="_blank" rel="noopener">oscarcashewtech.com</a></li>
+        <li>Production of phenol from liquid smoke resulted by pyrolysis of cashew nut shells, <em>IOP Conf. Ser. Earth Environ. Sci.</em> 175. <a href="https://iopscience.iop.org/article/10.1088/1755-1315/175/1/012033/meta" target="_blank" rel="noopener">iopscience.iop.org</a></li>
+        <li>Physico-chemical characterisation of Indian biomass ashes, <em>Fuel</em> 2008. <a href="https://www.sciencedirect.com/science/article/abs/pii/S0016236107002827" target="_blank" rel="noopener">sciencedirect.com</a></li>
+        <li>Lung injury caused by exposure to the gaseous fraction of exhaust from biomass combustion (cashew nut shells): a mice model, <em>Environ. Sci. Pollut. Res.</em> 2020, doi:10.1007/s11356-019-07576-8. <a href="https://www.slideshare.net/slideshow/2020-article-lunginjurycausedbyexposuretoth/228269102" target="_blank" rel="noopener">slideshare.net</a></li>
+        <li>Serra et al. (2018), Changes in the respiratory system of rats exposed to gases from combustion of cashew nuts shell, <em>Int. J. Dev. Res.</em> 8(3). <a href="http://www.journalijdr.com/sites/default/files/issue-pdf/11916.pdf" target="_blank" rel="noopener">journalijdr.com</a></li>
+        <li>Galvão et al. (2017), Characterization of the particulate matter and relationship between buccal micronucleus and urinary 1-hydroxypyrene levels among cashew nut roasting workers, <em>Environ. Pollut.</em> 220, 659–671. <a href="https://nossofuturocomum.ufrn.br/wp-content/uploads/2021/05/1-s2.0-S0269749116316840-main.pdf" target="_blank" rel="noopener">nossofuturocomum.ufrn.br</a></li>
+        <li>IARC Monographs, Agents Classified by the IARC Monographs（苯、1,3-丁二烯、BaP、甲醛 Group 1；苯乙烯、丙烯醛 Group 2A；phenol Group 3 之分級依據）. <a href="https://monographs.iarc.who.int/wp-content/uploads/2018/09/List_of_Classifications.pdf" target="_blank" rel="noopener">monographs.iarc.who.int</a></li>
+        <li>Smith et al. (2012), Current understanding of the mechanism of benzene-induced leukemia in humans, <em>Carcinogenesis</em> 33(2), 240–252. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3271273/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov</a></li>
+        <li>Modulation of benzo[a]pyrene–DNA adduct formation by CYP1 inducer and inhibitor（CYP1A1/1B1 代謝活化成 BPDE 機制）, <em>Genes Environ.</em> 2017. <a href="https://link.springer.com/article/10.1186/s41021-017-0076-x" target="_blank" rel="noopener">link.springer.com</a></li>
+        <li>Cytogenotoxic and mutagenic profiling of cashew nut shell liquids and cardanol（小鼠口服彗星／微核試驗）, <em>Clin. Phytosci.</em> 2019. <a href="https://link.springer.com/article/10.1186/s40816-019-0129-8" target="_blank" rel="noopener">link.springer.com</a></li>
+        <li>The History of Carbon Monoxide Intoxication（CO 與血紅素親和力約為氧 240 倍機制）, <em>Toxics</em> 2021. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8143000/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov</a></li>
+        <li>WHO, Technological hazards and health risks in Ukraine（苯無安全暴露水準；濃度與終生白血病超額風險對照；PM2.5 指引值）. <a href="https://www.who.int/emergencies/situations/ukraine-emergency/technological-hazards-and-health-risks-in-ukraine" target="_blank" rel="noopener">who.int</a></li>
+      </ol>
+    </section>
   </main>
-
   <footer>
     <p>每段中文下方附越南文翻譯 · 可用上方按鈕切換顯示方式</p>
     <p class="vi-line" lang="vi">Mỗi đoạn tiếng Trung đều có bản dịch tiếng Việt ở phía dưới · Dùng nút phía trên để chuyển chế độ hiển thị</p>
   </footer>
-
 </div>
 <script>
   (function(){
